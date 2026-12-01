@@ -1,0 +1,29 @@
+# Core requirements for contribution 1 (Steps 0-5, torch simulator route).
+# Lower bounds only, chosen conservatively; they are NOT verified by running.
+# After the first successful install, freeze exact versions with:
+#   pip freeze > requirements-lock.txt
+#
+# CPU-only laptop: install torch from the CPU index FIRST (see the Step 0 RUN THIS
+# block), otherwise pip may download the much larger CUDA build.
+
+numpy>=1.24
+pandas>=2.0
+pyarrow>=14            # parquet files in data/processed/
+scipy>=1.10
+scikit-learn>=1.3
+matplotlib>=3.7
+pyyaml>=6.0
+tqdm>=4.65
+pytest>=7.4
+
+torch>=2.1
+transformers>=4.41
+sentence-transformers>=3.0   # all-mpnet-base-v2 (CLAUDE.md 3.2)
+datasets>=2.19
+
+qiskit>=1.2
+pymfe>=0.4.3           # Lorena complexity measures (Step 4). If it conflicts with numpy/sklearn, tell me.
+
+# Optional Qiskit ML route (a) for the Step 1c benchmark lives in
+# requirements-qiskit-ml.txt. It is installed later, separately, so that a version
+# conflict there cannot break the core environment.

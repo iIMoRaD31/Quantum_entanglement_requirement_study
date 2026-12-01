@@ -1,0 +1,20 @@
+k = 6 qubits, L = 2 layers, topologies ['none', 'linear', 'circular', 'full']
+
+1. Torch simulator vs Qiskit Statevector (20 random inputs, random weights):
+   none      max |<Z> torch - <Z> Qiskit| = 8.88e-16  ok
+   linear    max |<Z> torch - <Z> Qiskit| = 6.66e-16  ok
+   circular  max |<Z> torch - <Z> Qiskit| = 5.55e-16  ok
+   full      max |<Z> torch - <Z> Qiskit| = 4.44e-16  ok
+
+2. Entangling capability (Meyer-Wallach, ansatz only, 2000 random parameter sets):
+   none      CNOTs/layer  0   capability 0.0000 (SD 0.0000, SEM 0.0000)   4s
+   linear    CNOTs/layer  5   capability 0.7985 (SD 0.1075, SEM 0.0024)   5s
+   circular  CNOTs/layer  6   capability 0.9145 (SD 0.0570, SEM 0.0013)   5s
+   full      CNOTs/layer 15   capability 0.7220 (SD 0.1176, SEM 0.0026)   7s
+
+   differences between neighbors in capability (in units of their combined SEM):
+   none      -> full      +0.7220  (274.5 SEM)
+   full      -> linear    +0.0765  (21.5 SEM)
+   linear    -> circular  +0.1160  (42.7 SEM)
+
+wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/results/tables/05_capability_k6.csv

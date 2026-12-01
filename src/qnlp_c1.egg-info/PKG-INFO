@@ -1,0 +1,5 @@
+Metadata-Version: 2.4
+Name: qnlp_c1
+Version: 0.1.0
+Summary: Contribution 1: does task nonlinearity predict the entangling capability a VQC needs?
+Requires-Python: >=3.10

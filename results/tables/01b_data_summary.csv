@@ -1,0 +1,5 @@
+task,display_name,class0,class1,max_balanced_size,duplicate_rows_removed,conflicting_texts,conflicting_rows_removed
+ag_business_scitech,AG News (Business vs Sci/Tech),31147,31092,31092,1378,87,183
+sst2,SST-2 (sentence sentiment),4644,4958,4644,11,0,0
+enron_spam,Enron-Spam (Enron office email vs spam),15343,13791,13791,3554,0,0
+liar,LIAR (statement truthfulness),7154,5652,5652,22,4,8

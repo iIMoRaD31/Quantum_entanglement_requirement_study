@@ -1,0 +1,366 @@
+
+==============================================================================
+Task: ag_business_scitech
+==============================================================================
+
+--- Load (all labeled splits pooled)
+  loaded HF dataset 'fancyzhx/ag_news' {}
+  rows: 63800; rows dropped by binary_map (raw label: count): {'1': 31900, '0': 31900}
+  rows per source split and class:
+    label         Business  Sci/Tech
+    source_split                    
+    test              1900      1900
+    train            30000     30000
+
+--- Cleaning rules, in order (5 configured)
+
+  R1: decode broken HTML entities (#39; -> ', #36; -> $)
+    texts changed: Business 12239 (38.4%)  Sci/Tech 9230 (28.9%)
+    [Business] before: 't with its pilots that will save the\\cash-strapped airline  #36;1 billion annually, sending its shares\\soaring almost 25 per'
+               after:  't with its pilots that will save the\\cash-strapped airline  $1 billion annually, sending its shares\\soaring almost 25 per'
+    [Business] before: 'of a tour of Europe, he reaffirmed his policy to support a  #39;strong dollar #39;.'
+               after:  "of a tour of Europe, he reaffirmed his policy to support a  'strong dollar '."
+    [Sci/Tech] before: 'Big Blue #39;s Blades Up Server Speed Stakes Tim Dougherty, director of marketing for IBM #39;s eServer BladeCenter, said the company #39;s new BladeCenter machines have increased speed, memory, power management and operating system support in order to widen customers #39; choices.'
+               after:  "Big Blue 's Blades Up Server Speed Stakes Tim Dougherty, director of marketing for IBM 's eServer BladeCenter, said the company 's new BladeCenter machines have increased speed, memory, power management and operating system support in order to widen customers ' choices."
+    [Sci/Tech] before: 'ntshop Pro graphics software. The buy out strengthens Corel #39;s already strong presence in the PC graphics market - partic'
+               after:  "ntshop Pro graphics software. The buy out strengthens Corel 's already strong presence in the PC graphics market - partic"
+
+  R2: remove HTML tags, URLs and 'ADVERTISEMENT'
+    texts changed: Business 2367 (7.4%)  Sci/Tech 1561 (4.9%)
+    [Business] before: 'utting 4,600 jobs through early retirement, taking US\\$150M <b>...</b> PLANO, Tex. (CP) - Electronic Data Systems is cutting 4,600'
+               after:  'utting 4,600 jobs through early retirement, taking US\\$150M  ...  PLANO, Tex. (CP) - Electronic Data Systems is cutting 4,600'
+    [Business] before: ' as Earnings Decline  NEW YORK (Reuters) - Merck   Co. Inc. <A HREF="http://www.investor.reuters.com/FullQuote.aspx?ticker=MRK.N target=/stocks/quickinfo/fullquote">MRK.N</A>, whose  earnings are being hurt by the withdrawal of its ar'
+               after:  ' as Earnings Decline  NEW YORK (Reuters) - Merck   Co. Inc.  MRK.N , whose  earnings are being hurt by the withdrawal of its ar'
+    [Sci/Tech] before: "Last minute name change for Nvidia 's new GeForce 6200 with <b>...</b> PCI Express allows Nvidia to tap into system memory to save"
+               after:  "Last minute name change for Nvidia 's new GeForce 6200 with  ...  PCI Express allows Nvidia to tap into system memory to save"
+    [Sci/Tech] before: 'Sony to support MP3 - shock <a href="http://www.itweb.co.za/sections/business/2004/0409231157.asp?A=MAW S=Mobile20and20Wireless20Technology O=FPT">SA MP3 market ready to take off</a> <font size=-1 color=#6f6f6f><nobr>ITWeb</nobr>'
+               after:  'Sony to support MP3 - shock  SA MP3 market ready to take off    ITWeb '
+
+  R3: backslash -> space
+    texts changed: Business 7042 (22.1%)  Sci/Tech 3964 (12.4%)
+    [Business] before: 'Intel 3rd Quarter Revenue \\$8.5 Billion SANTA CLARA, Calif., Oct. 12, 2004 - Intel Corporation today announced third-quarter revenue of \\$8.5 billion, up 5 percent sequentially and up 8 percent yea'
+               after:  'Intel 3rd Quarter Revenue  $8.5 Billion SANTA CLARA, Calif., Oct. 12, 2004 - Intel Corporation today announced third-quarter revenue of  $8.5 billion, up 5 percent sequentially and up 8 percent yea'
+    [Business] before: "' Deal Reached (Reuters) Reuters - Delta Air Lines Inc.  has\\reached a tentative contract with its pilots that will save the\\cash-strapped airline  $1 billion annually, sending its shares\\soaring almost 25 percent on Thursday."
+               after:  "' Deal Reached (Reuters) Reuters - Delta Air Lines Inc.  has reached a tentative contract with its pilots that will save the cash-strapped airline  $1 billion annually, sending its shares soaring almost 25 percent on Thursday."
+    [Sci/Tech] before: 'rances (Reuters) Reuters - The small islands of the northern\\Caribbean were on alert on Monday for a close encounter with\\powerful Hurricane Frances, while the remnants of Tropical\\Storm Gaston limped through North Carolina.'
+               after:  'rances (Reuters) Reuters - The small islands of the northern Caribbean were on alert on Monday for a close encounter with powerful Hurricane Frances, while the remnants of Tropical Storm Gaston limped through North Carolina.'
+    [Sci/Tech] before: 'Cut Pro HD and DVD Studio Pro 3, at a breakthrough price of \\$299. Aug 10'
+               after:  'Cut Pro HD and DVD Studio Pro 3, at a breakthrough price of  $299. Aug 10'
+
+  R4: remove the first source prefix in the first 150 chars
+    texts changed: Business 7796 (24.4%)  Sci/Tech 6373 (20.0%)
+    [Business] before: 'Business Council: We Got Survey Wrong  NEW YORK (Reuters) - Chief executives in the U.S. are not  as pessimistic as the'
+               after:  'Business Council: We Got Survey Wrong    Chief executives in the U.S. are not  as pessimistic as the'
+    [Business] before: "Delta Stock Up After Pilots' Deal Reached (Reuters) Reuters - Delta Air Lines Inc.  has reached a tentative contract with"
+               after:  "Delta Stock Up After Pilots' Deal Reached   Delta Air Lines Inc.  has reached a tentative contract with"
+    [Sci/Tech] before: 'Caribbean Casts Wary Eye on Hurricane Frances (Reuters) Reuters - The small islands of the northern Caribbean were on alert o'
+               after:  'Caribbean Casts Wary Eye on Hurricane Frances   The small islands of the northern Caribbean were on alert o'
+    [Sci/Tech] before: 'security czar: Code-checking tools needed DECEMBER 03, 2004 (IDG NEWS SERVICE) - WASHINGTON - Software vendors need automated tools that l'
+               after:  'security czar: Code-checking tools needed DECEMBER 03, 2004   - WASHINGTON - Software vendors need automated tools that l'
+
+  R5: remove ticker '(X: Quote, ...)' and '(UpdateN)' tags
+    texts changed: Business 1583 (5.0%)  Sci/Tech 249 (0.8%)
+    [Business] before: 'arlier gains on Monday after software maker PeopleSoft Inc. (PSFT.O: Quote, Profile, Research) accepted rival Oracle Corp.'
+               after:  'arlier gains on Monday after software maker PeopleSoft Inc.   accepted rival Oracle Corp.'
+    [Business] before: 'rikes plea deal A former assistant treasurer at Enron Corp. (ENRNQ.PK: Quote, Profile, Research) agreed to plead guilty to conspiracy to committing securiti'
+               after:  'rikes plea deal A former assistant treasurer at Enron Corp.   agreed to plead guilty to conspiracy to committing securiti'
+    [Sci/Tech] before: 'ieve the market for blade servers is about to heat up, Dell (Quote, Chart) moved forward with its most significant modular server, unv'
+               after:  'ieve the market for blade servers is about to heat up, Dell   moved forward with its most significant modular server, unv'
+    [Sci/Tech] before: 'TI Shares Resources with HyperMemory Graphics chipmaker ATI (Quote, Chart) unveiled a new technology it said lets its visual chips sha'
+               after:  'TI Shares Resources with HyperMemory Graphics chipmaker ATI   unveiled a new technology it said lets its visual chips sha'
+
+--- Drops after cleaning
+  empty after cleaning: Business 0, Sci/Tech 0
+
+--- Residual check after cleaning (share of texts per class)
+  HTML tag                                     Business=  0.0%  Sci/Tech=  0.0%
+  URL (usual form)                             Business=  0.0%  Sci/Tech=  0.0%
+  email address (usual form)                   Business=  0.0%  Sci/Tech=  0.0%
+  spaced URL leftover ('http : /', 'www . x')  Business=  0.0%  Sci/Tech=  0.0%
+  spaced address leftover ('x @ y')            Business=  0.0%  Sci/Tech=  0.0%
+  broken entity ('#39;', 'quot;')              Business=  0.0%  Sci/Tech=  0.0%
+  backslash                                    Business=  0.0%  Sci/Tech=  0.0%
+  '(Reuters)' / '(AP)' / '(AFP)' anywhere      Business=  0.0%  Sci/Tech=  0.0%   e.g. ...Woes For Mars Rover PASADENA, Calif. (AP) The Mars rover Spirit has developed a...
+  'forwarded by' / 'original message'          Business=  0.0%  Sci/Tech=  0.0%   e.g. ...ies Cell Phone Users The e-mails, often forwarded by friends, vary in wording, but the under...
+  header label ('cc :', 'subject :')           Business=  0.0%  Sci/Tech=  0.0%   e.g. ...Qualcomm Broaches A Red-Flag Subject: Accounting Changes Thanks to earlier...
+  Notes routing ('/ hou /', '@ ect')           Business=  0.0%  Sci/Tech=  0.0%
+  charset / MIME fragment                      Business=  0.0%  Sci/Tech=  0.0%
+  '??' run                                     Business=  0.0%  Sci/Tech=  0.0%   e.g. ...You're from WHERE!!!!???? When I recently called up my local DS...
+  list tag ('[ ilug ]')                        Business=  0.0%  Sci/Tech=  0.0%
+  word 'enron...' or 'ect'                     Business=  0.8%  Sci/Tech=  0.0%   e.g. ...Ex-Enron CEO Seeks Separate Trial Lawyers for...
+  four-digit year 1950-2029                    Business=  6.6%  Sci/Tech=  8.1%   e.g. ...The Age of Doom In 1993 six geeks had a digital nightmare that...
+
+--- Source markers after cleaning (provenance candidates; body mentions are kept on purpose)
+  Business: '(...)': 'New Ratings' 0.1%, 'Bloomberg' 0.1%, 'WTO' 0.1%, 'm' 0.1%, 'IMF' 0.1%, 'k' 0.1%, 'US' 0.1%, 'FDI' 0.1%, 'EU' 0.1%, 'Singapore' 0.1%
+            before first ' - ': 'Aug. 18 (Bloomberg)' 0.0%, 'SAN JOSE, Calif.' 0.0%, 'CORRECTED' 0.0%, 'Aug. 20 (Bloomberg)' 0.0%, 'FORT WORTH, Texas' 0.0%, 'Aug. 19 (Bloomberg)' 0.0%, 'Aug. 17 (Bloomberg)' 0.0%, 'YORK, Aug 18' 0.0%, 'Before the Bell' 0.0%, 'YORK, Aug 17' 0.0%
+  Sci/Tech: '(...)': 'Nasdaq: MSFT' 0.2%, 'SP2' 0.1%, 'AMD' 0.1%, 'news - web sites' 0.1%, 'TM' 0.1%, 'NYSE: IBM' 0.1%, '3G' 0.1%, 'R' 0.1%, 'HP' 0.1%, 'ISS' 0.1%
+            before first ' - ': 'CAPE CANAVERAL, Fla.' 0.0%, 'European Space Agency' 0.0%, 'Jet Propulsion Lab' 0.0%, 'SAN JOSE, Calif.' 0.0%, 'Baig: Personal Tech' 0.0%, 'SEPTEMBER 20, 2004' 0.0%, 'SEPTEMBER 13, 2004' 0.0%, 'SAN JOSE, CALIF.' 0.0%, 'OCTOBER 18, 2004' 0.0%, 'SEPTEMBER 03, 2004' 0.0%
+
+--- Dedupe (whitespace-normalize, drop conflicting-label texts, drop duplicates)
+  rows in: 63800
+  conflicting-label texts: 87 (183 rows removed)
+  duplicate rows removed: 1378
+  Business (label 0): 31900 loaded -> 31147 available
+  Sci/Tech (label 1): 31900 loaded -> 31092 available
+  MAXIMUM BALANCED SIZE per class: 31092
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/data/processed/ag_business_scitech_pool.parquet (62239 rows) and ag_business_scitech_pool.meta.json; pool new
+
+==============================================================================
+Task: sst2
+==============================================================================
+
+--- Load (all labeled splits pooled)
+Repo card metadata block was not found. Setting CardData to empty.
+  loaded HF dataset 'SetFit/sst2' {}
+  rows: 9613; rows dropped by binary_map (raw label: count): none
+  rows per source split and class:
+    label         negative  positive
+    source_split                    
+    test               912       909
+    train             3310      3610
+    validation         428       444
+
+--- Cleaning rules, in order (0 configured)
+  none for this task
+
+--- Drops after cleaning
+  empty after cleaning: negative 0, positive 0
+
+--- Residual check after cleaning (share of texts per class)
+  HTML tag                                     negative=  0.0%  positive=  0.0%
+  URL (usual form)                             negative=  0.0%  positive=  0.0%
+  email address (usual form)                   negative=  0.0%  positive=  0.0%
+  spaced URL leftover ('http : /', 'www . x')  negative=  0.0%  positive=  0.0%
+  spaced address leftover ('x @ y')            negative=  0.0%  positive=  0.0%
+  broken entity ('#39;', 'quot;')              negative=  0.0%  positive=  0.0%
+  backslash                                    negative=  0.9%  positive=  1.0%   e.g. ...oversexed , at times overwrought comedy\/drama that offers little insight into t...
+  '(Reuters)' / '(AP)' / '(AFP)' anywhere      negative=  0.0%  positive=  0.0%
+  'forwarded by' / 'original message'          negative=  0.0%  positive=  0.0%
+  header label ('cc :', 'subject :')           negative=  0.0%  positive=  0.0%   e.g. ...hat takes you inside the rhythms of its subject : you experience it as you watch ....
+  Notes routing ('/ hou /', '@ ect')           negative=  0.0%  positive=  0.0%
+  charset / MIME fragment                      negative=  0.0%  positive=  0.0%
+  '??' run                                     negative=  0.0%  positive=  0.0%
+  list tag ('[ ilug ]')                        negative=  0.0%  positive=  0.0%
+  word 'enron...' or 'ect'                     negative=  0.0%  positive=  0.0%   e.g. ...i can make you a real deal on leftover enron stock that will double in value a week...
+  four-digit year 1950-2029                    negative=  0.8%  positive=  0.7%   e.g. ...apers when the original was released in 1987 ....
+
+--- Source markers after cleaning (provenance candidates; body mentions are kept on purpose)
+  negative: '(...)': none
+            before first ' - ': 'of the movie' 0.0%, 'a little scattered' 0.0%, 'fascinating curiosity piece' 0.0%, "much ai n't" 0.0%, 'libertine and agitator' 0.0%, 'moldy-oldie , not-nearly' 0.0%, 'his picture-perfect life' 0.0%, 'sees working women' 0.0%, 'a hit' 0.0%, "` we 're" 0.0%
+  positive: '(...)': none
+            before first ' - ': 'number of levels' 0.0%, 'tone just right' 0.0%, 'purposefully reductive movie' 0.0%, 'a gorgeous film' 0.0%, 'of iconoclastic abandon' 0.0%, ', very silly' 0.0%, "'s all bluster" 0.0%, 'in birthday girl' 0.0%, 'diverting and modest' 0.0%, 'to the parents' 0.0%
+
+--- Dedupe (whitespace-normalize, drop conflicting-label texts, drop duplicates)
+  rows in: 9613
+  conflicting-label texts: 0 (0 rows removed)
+  duplicate rows removed: 11
+  negative (label 0): 4650 loaded -> 4644 available
+  positive (label 1): 4963 loaded -> 4958 available
+  MAXIMUM BALANCED SIZE per class: 4644
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/data/processed/sst2_pool.parquet (9602 rows) and sst2_pool.meta.json; pool new
+
+==============================================================================
+Task: enron_spam
+==============================================================================
+
+--- Load (all labeled splits pooled)
+Repo card metadata block was not found. Setting CardData to empty.
+  loaded HF dataset 'SetFit/enron_spam' {}
+  rows: 33716; rows dropped by binary_map (raw label: count): none
+  rows per source split and class:
+    label           ham   spam
+    source_split              
+    test            992   1008
+    train         15553  16163
+
+--- Cleaning rules, in order (7 configured)
+
+  E1: remove forwarded-message headers, header fields, Notes routing, dash runs
+    texts changed: ham 7180 (43.4%)  spam 1764 (10.3%)
+    [ham] before: 'rice / enron finance seminar series\nfyi !\n- - - - - - - - - - - - - - - - - - - - - - forwarded by shirley crenshaw / hou / ect on 03 / 19 / 2001\n08 : 07 am - - - - - - - - - - - - - - - - - - - - - - - - - - -\nbarbara ostdiek on 03 / 16 / 2001 03 : 33 : 59 pm\nto : ostdiek @ rice . edu\ncc :\nsubject ...<cut>'
+          after:  'rice  finance seminar series\nfyi !\n     \nbarbara ostdiek on  \n\n\n  rice  finance seminar series\nenron seminar series in finance\njone'
+    [ham] before: 'al path problems .\ni will get back to you asap\nregards\nmike\nfrom : ted murphy\n01 / 09 / 2000 17 : 19\nto : mike jordan / lon / ect @ ect , sally beck / hou / ect @ ect\ncc :\nsubject : london risk reporting\nwell ,\ntoday ( or rather yesterday ) '
+          after:  'al path problems .\ni will get back to you asap\nregards\nmike\n\n01 / 09 / 2000 17 : 19\n\n\n  london risk reporting\nwell ,\ntoday ( or rather yesterday ) '
+    [spam] before: 'az . com\nwas considered unsolicited bulk e - mail ( ube ) .\nsubject : just to her . . .\nreturn - path :\nour internal reference co'
+           after:  'az . com\nwas considered unsolicited bulk e - mail ( ube ) .\n  just to her . . .\nreturn - path :\nour internal reference co'
+    [spam] before: 'happy days are here again\nfrom :\nnew hope lottery international\nnieuwe zijds voorburgwal , n'
+           after:  'happy days are here again\n\nnew hope lottery international\nnieuwe zijds voorburgwal , n'
+
+  E2: remove charset / MIME / content-type fragments
+    texts changed: ham 44 (0.3%)  spam 669 (3.9%)
+    [ham] before: 'mdomain : ect\n\n\nmessage - id :\n\n  energy derivative courses\nmime - version : 1 . 0\ncontent - type : text / plain ; charset = us - ascii\ncontent - disposition : inline'
+          after:  'mdomain : ect\n\n\nmessage - id :\n\n  energy derivative courses\n \n   \ncontent - disposition : inline'
+    [ham] before: 's\n\nreturn - receipt - to : daren . j . farmer @ enron . com\nmime - version : 1 . 0\nx - mailer : internet mail service ( 5 . 5 . 2653 . 19 )\nx - ms - embedded - report :\ncontent - type : text / plain'
+          after:  's\n\nreturn - receipt - to : daren . j . farmer @ enron . com\n \nx - mailer : internet mail service ( 5 . 5 . 2653 . 19 )\nx - ms - embedded - report :\n '
+    [spam] before: 'xp pro , adobe , office 2 oo 3 charset = us - ascii " >\nsafety ill yet sea leave appreciate taking brown similar\n14'
+           after:  'xp pro , adobe , office 2 oo 3  \nsafety ill yet sea leave appreciate taking brown similar\n14'
+    [spam] before: '300 million business charset = windows - 1252 " >\nsick and tired of\nemail directories that don \' t deliver wh'
+           after:  "300 million business  \nsick and tired of\nemail directories that don ' t deliver wh"
+
+  E3: remove mailing-list tags like '[ ilug ]'
+    texts changed: ham 131 (0.8%)  spam 279 (1.6%)
+    [ham] before: 'reluctantly go along with the order denying rehearing , but [ i ] look forward very aggressively to a forum in which we can address the capacity concerns " on el paso , wood said wednesday during a marathon commission meeting , the first over which he presided [ cpol - 90 , rpo 0 - 336 ] . the prope...<cut>'
+          after:  'reluctantly go along with the order denying rehearing , but   look forward very aggressively to a forum in which we can address the capacity concerns " on el paso , wood said wednesday during a marathon commission meeting , the first over which he presided [ cpol - 90 , rpo 0 - 336 ] . the proper fo...<cut>'
+    [ham] before: 'rchases and sales and adjust their positions as necessary .\n[ boilerplate ]'
+          after:  'rchases and sales and adjust their positions as necessary .\n '
+    [spam] before: '[ bumper ] amlsot free illustrator 10 condoned jammed\nspecial offer :\n'
+           after:  '  amlsot free illustrator 10 condoned jammed\nspecial offer :\n'
+    [spam] before: 'fw : [ safe ] 85 % - off vicodin . checkpoints exceeds\nmen still fish , o'
+           after:  'fw :   85 % - off vicodin . checkpoints exceeds\nmen still fish , o'
+
+  E4: remove runs of '??'
+    texts changed: ham 313 (1.9%)  spam 201 (1.2%)
+    [ham] before: 'give a seminar at the jones school on friday , march 30 , ?\n? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? \x01 & who makes markets \x01 8\nthe seminar will begin at 3 : 30 '
+          after:  'give a seminar at the jones school on friday , march 30 , ?\n  \x01 & who makes markets \x01 8\nthe seminar will begin at 3 : 30 '
+    [ham] before: ' junk . what exactly does\ngood standing and compliance mean ? ? ?\n|   +   >\n| | niemej @ pjm . co |\n| | m |\n| | |\n| | 11 / 28'
+          after:  ' junk . what exactly does\ngood standing and compliance mean  \n|   +   >\n| | niemej @ pjm . co |\n| | m |\n| | |\n| | 11 / 28'
+    [spam] before: '( ? ? ) ? ? ? ? ? ? ? ? ? ? ? ? ? ? adsl - vpn ? ? 29 ? ? ? ? ? . paliourg adv @\n? ? » ? ???? ?? ? ? ° µ ? ??? ½ ? ± ? ± ? ? ? ? ? ? r ° ? ½ ? ? ? ? ? .\n* ? ? · µ ?????? ³ » ? ??? ? ? ???? ? ?? ? ? ? ? © ± ? ? ¦ ? ¬ ? ? ?? ? ? ? ? . ( http : / / www . htnetworks . net / vpn / subl . htm )\n[ ? ? ½ ? ...<cut>'
+           after:  '(   )   adsl - vpn   29   . paliourg adv @\n  »   ° µ   ½ ? ± ? ±   r ° ? ½   .\n*   · µ   ³ »   © ±   ¦ ? ¬   . ( http : / / www . htnetworks . net / vpn / subl . htm )\n[   ½ ? °   ]\n \n  ½   · ? » ? °   ³   . [   ½ ?\n°   ]  \n  ½   ½   ³ »   ° ? ½   .\n( ? »   ½   r  »   µ ?y ½   ¬   ³ ·   r  . )\npleas...<cut>'
+    [spam] before: '? ? ? ? ? ? ? ? erp !\n? ????? ? ? ½ ? ? ???? ? ??erp ? ? · ??? £ ½ £ ?\nerp + ² ??? + ° ? ? « ? ? ? ? » ? ? ½ ? ¨ ?????? ? ?? ? ² ? · ½ ° ? £ µ\n16 ? ? ? ¦ ??? £ ? ? , ?? ² ½ ?µ????? ? ? © , ? \xad ? ?? ? » ? , ? » ?? · ??? £ µ? ± ? $ / ? ??? ² ? / ? © ? ¦ ?? / ? ? » § ?? / ?? ? ? £ ? ? ??? / ??? ? ?? ? ...<cut>'
+           after:  '  erp !\n  ½  erp   ·   £ ½ £ ?\nerp + ²   + °   «   »   ½ ? ¨   ² ? · ½ ° ? £ µ\n16   ¦   £   ,   ² ½ ?µ  © , ? \xad   » ? , ? »   ·   £ µ? ± ? $ /   ² ? / ? © ? ¦   /   » §   /   £   /   ½ ? ¨ ? \xad   / ²   / ½ »   ! !   ±   » ·   © · ½ ° ? £ ¬   » · ?erp ³   ¦ ?r? · ± ¨   ! ! www . mms 800 . com 010 - 85...<cut>'
+
+  E5: URLs -> URL, addresses -> EMAIL
+    texts changed: ham 3618 (21.9%)  spam 7988 (46.5%)
+    [ham] before: ' inquiries regarding this request to :\nmailto : receiving & hardware @ enron . com'
+          after:  ' inquiries regarding this request to :\nmailto : receiving &  EMAIL '
+    [ham] before: '98\n254 - 710 - 4473 ( office )\n254 - 710 - 1092 ( fax )\nj _ martin @ baylor . edu\nweb : http : / / hsb . baylor . edu / html / martinj / home . html'
+          after:  '98\n254 - 710 - 4473 ( office )\n254 - 710 - 1092 ( fax )\nj _  EMAIL \nweb :  URL '
+    [spam] before: 'our account and verify your account activity ,\nclick here : https : / / wwwl . royalbank . com / cgi - bin / rbaccess / rbunxcgi ? f 6 = 1 & f 7 = ib & f 21 = i'
+           after:  'our account and verify your account activity ,\nclick here :  URL  - bin / rbaccess / rbunxcgi ? f 6 = 1 & f 7 = ib & f 21 = i'
+    [spam] before: 'congratulations\nhello aynoway @ em . ca ,\nwe tried to contact you earlier about flnanclng your home'
+           after:  'congratulations\nhello  EMAIL  ,\nwe tried to contact you earlier about flnanclng your home'
+
+  E6: company tokens -> COMPANY
+    texts changed: ham 5353 (32.4%)  spam 16 (0.1%)
+    [ham] before: '     \nbarbara ostdiek on  \n\n\n  rice  finance seminar series\nenron seminar series in finance\njones graduate school of manageme'
+          after:  '     \nbarbara ostdiek on  \n\n\n  rice  finance seminar series\n COMPANY  seminar series in finance\njones graduate school of manageme'
+    [ham] before: 'i was so pleased to see your\nname on the list . as large as enron is , it is refreshing to see people like\nyou with incredibl'
+          after:  'i was so pleased to see your\nname on the list . as large as  COMPANY  is , it is refreshing to see people like\nyou with incredibl'
+    [spam] before: 'ovies , adult channels , hbo , cinemax ,\nstarz , ondemand , ect . and the best part is you can\nhave all these channels with'
+           after:  'ovies , adult channels , hbo , cinemax ,\nstarz , ondemand ,  COMPANY  . and the best part is you can\nhave all these channels with'
+    [spam] before: 'and last much\nlonger ( about 2 - 3 days ) with no side effg\nect .\nthe cheapest price !\ngett it now !\nrem at\n URL \ndeportee '
+           after:  'and last much\nlonger ( about 2 - 3 days ) with no side effg\n COMPANY  .\nthe cheapest price !\ngett it now !\nrem at\n URL \ndeportee '
+
+  E7: years 1950-2029 -> YEAR
+    texts changed: ham 4840 (29.3%)  spam 3584 (20.9%)
+    [ham] before: 'blems .\ni will get back to you asap\nregards\nmike\n\n01 / 09 / 2000 17 : 19\n\n\n  london risk reporting\nwell ,\ntoday ( or rather '
+          after:  'blems .\ni will get back to you asap\nregards\nmike\n\n01 / 09 / YEAR 17 : 19\n\n\n  london risk reporting\nwell ,\ntoday ( or rather '
+    [ham] before: 'seller - - this termination will be affective as\nof 4 / 1 / 2000 .\nif i can be of any further assistance , please let me kno'
+          after:  'seller - - this termination will be affective as\nof 4 / 1 / YEAR .\nif i can be of any further assistance , please let me kno'
+    [spam] before: 'ur account activity . if this is not completed\nby june 25 , 2005 we will be forced to suspend your account\nindefinitely , as it may have been used for fraudulent purposes . we thank you for\nyour cooperation in this manner .\nto log into your account and verify your account activity ,\nclick here :  UR...<cut>'
+           after:  'ur account activity . if this is not completed\nby june 25 , YEAR we will be forced to suspend your account\nindefinitely , as it may have been used for fraudulent purposes . we thank you for\nyour cooperation in this manner .\nto log into your account and verify your account activity ,\nclick here :  UR...<cut>'
+    [spam] before: "d into madison who ' s who , you will also be listed in the 2005 - 2006 edition of madison who ' s who of executives and profession"
+           after:  "d into madison who ' s who , you will also be listed in the YEAR - YEAR edition of madison who ' s who of executives and profession"
+
+--- Drops after cleaning
+  empty after cleaning: ham 0, spam 56
+  under 15 words: ham 313, spam 659
+
+--- Residual check after cleaning (share of texts per class)
+  HTML tag                                     ham=  0.0%  spam=  0.0%
+  URL (usual form)                             ham=  0.0%  spam=  0.0%
+  email address (usual form)                   ham=  0.0%  spam=  0.0%
+  spaced URL leftover ('http : /', 'www . x')  ham=  0.1%  spam=  0.8%   e.g. ...* * * * * * * * * * * * * * * mail from www . game - stats . be we care about gaming *...
+  spaced address leftover ('x @ y')            ham=  3.2%  spam=  5.6%   e.g. ...letter is not a re gister ed in vest ment @ dvisor . subscribers should not view info...
+  broken entity ('#39;', 'quot;')              ham=  0.0%  spam=  0.0%
+  backslash                                    ham=  5.1%  spam=  2.5%   e.g. ...largest collection of porn mo \ / ies ever - x 22 we have the hottest p...
+  '(Reuters)' / '(AP)' / '(AFP)' anywhere      ham=  0.0%  spam=  0.0%
+  'forwarded by' / 'original message'          ham=  0.0%  spam=  0.0%
+  header label ('cc :', 'subject :')           ham=  0.0%  spam=  0.0%
+  Notes routing ('/ hou /', '@ ect')           ham=  0.1%  spam=  0.0%   e.g. ...j kean , mark koenig , rebecca p mark / hou / azurix @ azurix , mike mcconnell , reb...
+  charset / MIME fragment                      ham=  0.0%  spam=  0.0%
+  '??' run                                     ham=  0.6%  spam=  0.1%   e.g. ...ô ¨ sme ßÞàÞçµ ! ! ! vcd smes ? . . . ? ? . . . ? . . . . free vcd email : krongt...
+  list tag ('[ ilug ]')                        ham=  0.0%  spam=  0.0%
+  word 'enron...' or 'ect'                     ham=  0.0%  spam=  0.0%
+  four-digit year 1950-2029                    ham=  0.0%  spam=  0.0%
+
+--- Source markers after cleaning (provenance candidates; body mentions are kept on purpose)
+  ham: '(...)': ' 713 ' 3.4%, ' s ' 2.1%, ' c ' 1.3%, ' fax ' 1.2%, '  URL  ' 0.8%, ' 2 ' 0.7%, ' 1 ' 0.7%, ' bloomberg ' 0.7%, ' new york ' 0.7%, ' office ' 0.6%
+       before first ' - ': '. xls )' 1.5%, 'file : hpl' 0.3%, 'texas 77002\n713' 0.2%, 'mid' 0.2%, 'schoppe\n COMPANY  americas' 0.1%, 'revision # 1' 0.1%, 'COMPANY  mentions' 0.1%, '713 ) 853' 0.1%, '98' 0.1%, 'california update -' 0.1%
+  spam: '(...)': ' b ' 2.3%, ' s ' 1.7%, ' a ' 1.6%, ' 1 ' 1.3%, ' e ' 1.2%, ' c ' 0.7%, ' normal ' 0.7%, ' 2 ' 0.6%, ' voip ' 0.6%, ' business wire ' 0.6%
+        before first ' - ': 'revamping its front' 0.9%, 'is the qmail' 0.4%, 'have been pre' 0.3%, 'for cheap high' 0.2%, 'superviagra or cialis' 0.2%, '. ( otc' 0.2%, 'entered a long' 0.1%, 'bait' 0.1%, 'not expensive high' 0.1%, 'main benifits :' 0.1%
+
+--- Dedupe (whitespace-normalize, drop conflicting-label texts, drop duplicates)
+  rows in: 32688
+  conflicting-label texts: 0 (0 rows removed)
+  duplicate rows removed: 3553
+  ham (label 0): 16545 loaded -> 15345 available
+  spam (label 1): 17171 loaded -> 13790 available
+  MAXIMUM BALANCED SIZE per class: 13790
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/data/processed/enron_spam_pool.parquet (29135 rows) and enron_spam_pool.meta.json; pool new
+
+==============================================================================
+Task: liar
+==============================================================================
+
+--- Load (all labeled splits pooled)
+  could not load 'ucsbnlp/liar' {}: RuntimeError: Dataset scripts are no longer supported, but found liar.py
+  could not load 'ucsbnlp/liar' {'revision': 'refs/convert/parquet'}: DatasetNotFoundError: Revision 'refs/convert/parquet' doesn't exist for dataset 'ucsbnlp/liar' on the Hub.
+  Hugging Face route failed (RuntimeError); using local files.
+  read LIAR from /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/data/raw/liar: 12836 rows
+  rows: 12836; rows dropped by binary_map (raw label: count): none
+  rows per source split and class:
+    label         real  fake
+    source_split            
+    test           727   556
+    train         5772  4497
+    validation     668   616
+
+--- Cleaning rules, in order (0 configured)
+  none for this task
+
+--- Drops after cleaning
+  empty after cleaning: real 0, fake 0
+
+--- Residual check after cleaning (share of texts per class)
+  HTML tag                                     real=  0.0%  fake=  0.0%
+  URL (usual form)                             real=  0.0%  fake=  0.0%
+  email address (usual form)                   real=  0.0%  fake=  0.0%
+  spaced URL leftover ('http : /', 'www . x')  real=  0.0%  fake=  0.0%
+  spaced address leftover ('x @ y')            real=  0.0%  fake=  0.0%
+  broken entity ('#39;', 'quot;')              real=  0.0%  fake=  0.0%
+  backslash                                    real=  0.0%  fake=  0.0%   e.g. ...\u201CThirty-four percent of Hispanics do...
+  '(Reuters)' / '(AP)' / '(AFP)' anywhere      real=  0.0%  fake=  0.0%
+  'forwarded by' / 'original message'          real=  0.0%  fake=  0.0%
+  header label ('cc :', 'subject :')           real=  0.0%  fake=  0.0%
+  Notes routing ('/ hou /', '@ ect')           real=  0.0%  fake=  0.0%
+  charset / MIME fragment                      real=  0.0%  fake=  0.0%
+  '??' run                                     real=  0.0%  fake=  0.0%   e.g. ...s 40s, of MUSLIM descent ... is it OBAMA??...
+  list tag ('[ ilug ]')                        real=  0.7%  fake=  0.7%   e.g. ...Under Mayor Cicilline, [Providence] was a sanctuary city....
+  word 'enron...' or 'ect'                     real=  0.0%  fake=  0.0%   e.g. ...ms legal record is one of defending BP, Enron and just about every big oil company ag...
+  four-digit year 1950-2029                    real=  7.9%  fake=  5.4%   e.g. ...Since 2000, nearly 12 million Americans have slipp...
+
+--- Source markers after cleaning (provenance candidates; body mentions are kept on purpose)
+  real: '(...)': 'and' 0.2%, 'is' 0.1%, 'Obama' 0.1%, 'are' 0.1%, 'the' 0.1%, 'health care' 0.1%, 'of' 0.1%, 'John McCain' 0.1%, 'Hillary Clinton' 0.1%, 'state' 0.1%
+        before first ' - ': 'Obama in Texas' 0.0%, 'before (Barack Obama)' 0.0%, 'real job creation' 0.0%, '2,000 high schools' 0.0%, 'sheet metal workers' 0.0%, 'number of citations' 0.0%, '2016 was 62.9%' 0.0%, 'also up again' 0.0%, 'yet our caseload' 0.0%, '10,000 jobs created' 0.0%
+  fake: '(...)': 'and' 0.2%, 'health care' 0.2%, 'a' 0.1%, 'Hillary Clinton' 0.1%, 'Obamacare' 0.1%, 'the' 0.1%, 'President Barack Obama' 0.1%, 'sic' 0.1%, 'Barack Obama' 0.1%, 'Obama' 0.1%
+        before first ' - ': 'in this country' 0.0%, 'dont get refills' 0.0%, 'over 10 years' 0.0%, 'by over 20%' 0.0%, 'third consecutive year' 0.0%, 'of North America' 0.0%, 'privatize Social Security' 0.0%, 'our tax dollars' 0.0%, 'that spent trillions' 0.0%, 'Oregon ranked 25th' 0.0%
+
+--- Dedupe (whitespace-normalize, drop conflicting-label texts, drop duplicates)
+  rows in: 12836
+  conflicting-label texts: 4 (8 rows removed)
+  duplicate rows removed: 22
+  real (label 0): 7167 loaded -> 7154 available
+  fake (label 1): 5669 loaded -> 5652 available
+  MAXIMUM BALANCED SIZE per class: 5652
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/data/processed/liar_pool.parquet (12806 rows) and liar_pool.meta.json; pool new
+
+==============================================================================
+Summary
+==============================================================================
+  ag_business_scitech    OK                       available class0  31147  class1  31092  max balanced  31092  duplicates removed 1378, conflicting texts 87
+  sst2                   OK                       available class0   4644  class1   4958  max balanced   4644  duplicates removed 11, conflicting texts 0
+  enron_spam             OK                       available class0  15345  class1  13790  max balanced  13790  duplicates removed 3553, conflicting texts 0
+  liar                   OK                       available class0   7154  class1   5652  max balanced   5652  duplicates removed 22, conflicting texts 4
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/results/tables/01b_data_summary.csv
+
+  N_min = 4644 per class (sst2). Step 2 embeds class_rank < N_min of every pool.
+  current config needs 1750 per class (train + val + test); 2894 per class would remain unused at N_min.
+
+==============================================================================
+Splits at the current config sizes {'train': 1000, 'val': 250, 'test': 500} per class
+==============================================================================
+  ag_business_scitech    class0/class1 per split: train 1000/1000  val 250/250  test 500/500   balanced: OK   disjoint: OK
+  sst2                   class0/class1 per split: train 1000/1000  val 250/250  test 500/500   balanced: OK   disjoint: OK
+  enron_spam             class0/class1 per split: train 1000/1000  val 250/250  test 500/500   balanced: OK   disjoint: OK
+  liar                   class0/class1 per split: train 1000/1000  val 250/250  test 500/500   balanced: OK   disjoint: OK

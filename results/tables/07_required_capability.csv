@@ -1,0 +1,5 @@
+task,n_seeds,required,required_topology,best_topology,best_mean,best_sd,threshold,within,signal
+ag_business_scitech,5,0.7984768074087801,linear,circular,0.873,0.002263846284534368,0.8707361537154656,"['linear', 'circular']",True
+sst2,5,0.0,none,full,0.8836999999999999,0.003290136775272438,0.8804098632247275,"['none', 'linear', 'full']",True
+enron_spam,5,0.7219912791015135,full,full,0.9577,0.0023075961518428697,0.9553924038481572,"['circular', 'full']",True
+liar,5,0.7219912791015135,full,linear,0.5932999999999999,0.005392123885817176,0.5879078761141827,"['linear', 'full']",True

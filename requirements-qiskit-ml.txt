@@ -1,0 +1,12 @@
+# Optional: only needed for simulation route (a) in the Step 1c benchmark
+# (EstimatorQNN + TorchConnector). Do NOT install in Step 0; we install it at Step 1c.
+#
+# VERSION ASSUMPTIONS (unverified, check at Step 1c with `pip list | grep -i qiskit`):
+# - qiskit-machine-learning releases pin a range of qiskit versions, so pip may try
+#   to up- or downgrade qiskit when this file is installed. Watch the pip output.
+# - qiskit-algorithms is no longer developed by IBM, and recent qiskit-machine-learning
+#   versions may ship their own gradient classes. We confirm against the docs at Step 1c.
+
+qiskit-machine-learning>=0.8
+qiskit-algorithms>=0.3
+qiskit-aer>=0.15

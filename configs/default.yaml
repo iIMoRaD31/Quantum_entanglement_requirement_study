@@ -1,0 +1,244 @@
+# Contribution 1: every experimental decision lives here (see CLAUDE.md).
+# Change values here; never hard-code them in src/ or scripts/.
+
+tasks: [ag_business_scitech, sst2, enron_spam, liar]
+quick_tasks: [ag_business_scitech, sst2, enron_spam]
+
+# Per-class sizes, identical for all tasks. Chosen by the user at Checkpoint 1 (2026-10-29):
+# 3000 / 500 / 1000, total 4500 <= N_min = 4644 (SST-2). Final before the prediction lock.
+split: {train_per_class: 3000, val_per_class: 500, test_per_class: 1000, data_seed: 0}
+
+# Applied to every task before sampling (CLAUDE.md 3.1): collapse whitespace runs,
+# drop exact duplicates of the normalized text, drop every text seen with conflicting labels.
+dedupe: {normalize_whitespace: true, drop_conflicting_labels: true}
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  embeddings: data/embeddings
+  results: results
+  predictions: results/predictions
+  logs: results/logs
+  reports: reports
+
+# Per-source settings. Field names and label meanings marked UNVERIFIED are what we expect;
+# Step 1a prints what the sources actually contain and fails clearly if a field is missing.
+# binary_map: source label -> task label (0/1). Source labels not listed are dropped.
+datasets:
+  ag_business_scitech:
+    hf_attempts: [{id: fancyzhx/ag_news}, {id: ag_news}]
+    text_field: text           # title + description
+    label_field: label
+    # Keep only Business (2) and Sci/Tech (3), remapped to 0 and 1. Step 1a checks the names.
+    binary_map: {2: 0, 3: 1}
+    class_names: {0: Business, 1: Sci/Tech}
+    display_name: "AG News (Business vs Sci/Tech)"   # name used in every report and table
+    # Cleaning, this task only, in this order (CLAUDE.md 3.1; R1 approved and R2-R5 approved
+    # 2026-10-28 after the Step 1a output). Each rule has its own switch.
+    cleaning:
+      fix_broken_entities: true     # R1: "#39;" -> "'", "#36;" -> "$", "quot;" -> '"'
+      strip_html_and_urls: true     # R2: HTML tags revealed by R1 (incl. ad <img> blocks), URLs, "ADVERTISEMENT"
+      backslash_to_space: true      # R3: "Friday\but" -> "Friday but" (backslash replaced a line break)
+      strip_source_prefixes: true   # R4: the FIRST source prefix that starts in the first prefix_window_chars:
+                                    #     "(Reuters) Reuters - ", "NEW YORK (Reuters) - ", "SAN JOSE, Calif. (AP) - ",
+                                    #     or a publisher below as "(NAME)" / "NAME - ". Body mentions stay.
+      strip_ticker_tags: true       # R5: "(EAUG.PA: Quote, Profile, Research)", "(Quote, Chart)", "(Update1)"
+      prefix_window_chars: 150
+      # Publisher names seen in prefix position in the Step 1a output (exact spelling, case-sensitive).
+      # Step 1b prints the most common remaining '(...)' strings and prefixes so more can be added.
+      publisher_names: ["Reuters", "AP", "AFP", "CP", "CBS.MW", "Dow Jones", "CNN/Money", "Forbes.com",
+                        "newratings.com", "NewsFactor", "washingtonpost.com", "PC World", "SPACE.com",
+                        "Ziff Davis", "InfoWorld", "COMPUTERWORLD", "USATODAY.com", "IDG NEWS SERVICE",
+                        "Investor's Business Daily", "The Motley Fool", "HealthDayNews"]
+  sst2:
+    hf_attempts: [{id: SetFit/sst2}]
+    text_field: text
+    label_field: label
+    binary_map: {0: 0, 1: 1}   # verified in Step 1a: label_text 0 = negative, 1 = positive
+    class_names: {0: negative, 1: positive}
+    display_name: "SST-2 (sentence sentiment)"
+    # Sentence-level SST-2 split sizes from CLAUDE.md (approximate); used only to verify the source.
+    expected_sizes: {train: 6920, validation: 872, test: 1821}
+    size_tolerance: 0.02
+  enron_spam:
+    hf_attempts: [{id: SetFit/enron_spam}]
+    # Column names verified in Step 1a (2026-10-28). Text = subject + "\n" + message.
+    subject_field: subject
+    message_field: message
+    label_field: label
+    label_text_field: label_text   # used only to confirm the label encoding
+    binary_map: {0: 0, 1: 1}       # verified in Step 1a: label_text 0 = ham, 1 = spam
+    class_names: {0: ham, 1: spam}
+    # Decided 2026-10-28: the task is partly "Enron office email vs spam". After masking, personal
+    # names, places and Enron-internal terms remain (e.g. vince, louise, houston, 713, hpl, eol),
+    # and the COMPANY placeholder itself is the strongest ham word (Step 1d). The subject prefix
+    # "fw :" (forwarded mail; far more common in ham) also stays: accepted 2026-10-29. Kept as a documented
+    # limitation; never call this task plain "spam detection" in reports.
+    display_name: "Enron-Spam (Enron office email vs spam)"
+    # Cleaning, this task only, in this order (CLAUDE.md 3.1; approved 2026-10-28, E1/E3/E6
+    # refined the same day after the Step 1b examples). The source is lowercased and tokenized
+    # ("www . norman . com"), so the patterns accept spaced forms.
+    cleaning:
+      lowercase: false               # E0 switch; default off (the source is already lowercase)
+      remove_header_blocks: true     # E1: "forwarded by ... am", "original message", header-field lines
+                                     #     (to/cc/bcc/from/sent/date, return-path, message-id, x-*,
+                                     #     content-*, mime-version, ...), "subject :"/"cc :" labels,
+                                     #     date+time stamps (12 h and 24 h), Notes routing "/ hou / ect @ ect", dash runs
+      notes_domains: [ect, enron, enronxgate, enron_development, ees]
+      remove_encoding_fragments: true  # E2: 'charset = koi 8 - r " >', '= ? utf - 8 ? b ? ... ? =', content-type
+      remove_list_tags: true         # E3: a "[ ilug ]" tag at the START of the subject only (after optional
+                                     #     "re :"/"fw :"); other brackets stay; "[ 618 ]" stays
+      remove_question_runs: true     # E4: "?? ????" (characters lost in an encoding conversion)
+      replace_urls_and_emails: true  # E5: spaced and usual forms -> URL / EMAIL
+      mask_company: true             # E6: company tokens -> COMPANY
+      company_patterns: ['enron\w*']          # masked everywhere (whole words)
+      company_address_patterns: ['ect']       # masked only next to "/" or "@" ("/ ect", "ect @");
+                                              # a standalone "ect" (often a typo for "etc") stays
+      mask_years: true               # E7: four-digit years in year_range -> YEAR
+      year_range: [1950, 2029]
+      url_placeholder: URL
+      email_placeholder: EMAIL
+      company_placeholder: COMPANY
+      year_placeholder: YEAR
+      min_words: 15                  # emails shorter than this after cleaning are dropped
+  liar:
+    # Tried in order; both fail on datasets >= 4 (script dataset), so the local zip is used.
+    hf_attempts: [{id: ucsbnlp/liar}, {id: ucsbnlp/liar, revision: refs/convert/parquet}]
+    local_dir: data/raw/liar   # liar_dataset.zip (or train/valid/test.tsv) placed here by hand
+    zip_url: https://www.cs.ucsb.edu/~william/data/liar_dataset.zip   # documentation only; never fetched by code
+    text_field: statement      # statement text ONLY; speaker/metadata fields are never used
+    label_field: label
+    # Binarization (CLAUDE.md 3.1). Keys are quoted: unquoted false/true would become YAML booleans.
+    binary_map: {"pants-fire": 1, "false": 1, "barely-true": 1, "half-true": 0, "mostly-true": 0, "true": 0}
+    class_names: {0: real, 1: fake}
+    display_name: "LIAR (statement truthfulness)"
+
+embedder:
+  name: sentence-transformers/all-mpnet-base-v2
+  max_length: {default: 128, enron_spam: 256}
+  device: auto                  # auto = cuda if available, else cpu
+  batch_size: 32                # encode batch size (memory only; does not change the vectors)
+  chunk_size: 1024              # rows per cached part file (Step 2 resumes per part)
+  norm_tolerance: 0.001         # the model L2-normalizes its outputs; warn if any |norm - 1| exceeds this
+
+compression:
+  k: 6                          # FROZEN 2026-10-29 by the user after the Step 3 rerun (CLAUDE.md Step 3); final before the lock
+  # Pre-registered 2026-10-29: k is the smallest of these at which all retained tasks pass the gate.
+  # (The first headroom sweep, at 1000 train per class, also covered k = 4 and 12.)
+  candidate_ks: [6, 8, 10]
+  method: pca
+  scale_to: [0, 3.141592653589793]
+  # Feature variants for the classical measures (Step 3 headroom, Step 4 gap and pymfe); decided 2026-10-29:
+  #   pca        StandardScaler -> PCA(k)
+  #   pca_angle  pca + min-max to scale_to with the fitted data's min/max, clipped (= the VQC input angles)
+  classical_variants: [pca_angle, pca]
+  # Pre-registered 2026-10-29: the Step 3 rules (k, LIAR) and the locked Step 4 ordering use this
+  # variant; the other one is reported alongside as a robustness check.
+  primary_variant: pca_angle
+
+circuit:
+  layers: 2
+  topologies: [none, linear, circular, full]
+  init_std: 0.1                 # quantum parameters ~ N(0, 0.1^2)
+
+simulator: torch                # torch | qiskit_ml; final choice after the Step 1c benchmark
+
+# Step 1c simulator benchmark (synthetic data; timing only, no results of the study)
+benchmark:
+  timing_samples: 512           # training samples timed per (route, k, topology) for the torch route
+  qiskit_timing_samples: 64     # the Qiskit ML route is much slower; fewer samples
+  max_batch_seconds: 60         # if one batch takes longer, larger k are skipped for that route
+  agreement_samples: 3          # random inputs used to check each route against Qiskit Statevector
+  candidate_train_per_class: [1000, 2000, 3000, 4000]   # train sizes shown in the runtime table
+
+# Step 1d artifact check (diagnostic only; never changes the data by itself)
+artifact_check:
+  top_words: 30                 # most predictive words printed per class
+  min_df: 3                     # words in fewer training texts are ignored
+  lr_C: 1.0                     # fixed, not tuned: this is a diagnostic
+  length_baseline_warn_acc: 0.75
+  proper_noun_share: 0.8        # flag a word if >= this share of its mid-sentence uses are capitalized
+  # Bag-of-words casing. Enron-Spam is lowercase at the source: keeping case keeps the
+  # placeholders (URL, EMAIL, COMPANY, YEAR) apart from ordinary words.
+  lowercase: {default: true, enron_spam: false}
+  # Words whose predictiveness is reported after cleaning (rank among the words predicting each
+  # class). A tracked word in the top lists is reported to the user; no further cleaning without asking.
+  tracked_words:
+    ag_business_scitech: [reuters, ap, afp, cp, cbs, mw, york, forbes, ziff, newsfactor, quote, update]
+    enron_spam: [enron, ect, hou, COMPANY, YEAR, URL, EMAIL, cc, subject, forwarded, pm, am, ilug, charset]
+    sst2: []
+    liar: []
+  # Hand-written watchlist of tokens that usually mean provenance or formatting, not content.
+  # A hit is a WARNING for a human to review, not proof of an artifact.
+  provenance_watchlist: [reuters, ap, afp, cp, ziff, davis, techweb, newsfactor, prnewswire,
+                         businesswire, washingtonpost, forbes, cnet, zdnet, eweek, infoworld,
+                         pcworld, quot, lt, gt, amp, nbsp, br, href, http, www, com, html,
+                         enron, ect, hou, url, email, subject, cc, fw, re]
+
+train:
+  optimizer: adam
+  lr: 0.05                      # FIXED 2026-10-29: the learning-rate pilot is skipped (user decision), so the default is used for every run
+  batch_size: 32
+  max_epochs: 100
+  patience: 10
+  seeds: [0, 1, 2, 3, 4]
+
+quick: {seeds: [0, 1, 2], max_epochs: 50}   # quick pass skipped (user decision 2026-10-29); kept for reference
+
+# Smoke test before the full run (scripts/06_run_vqc.py --smoke): end-to-end check of training,
+# early stopping, restoring the best weights and writing results. Its results go to results/smoke/,
+# never to results/runs.csv. Topology 'full' has the most CNOTs, so its timing is on the slow side.
+smoke: {task: ag_business_scitech, topology: full, seed: 0, max_epochs: 3, patience: 1}
+
+# Torch simulator vs Qiskit Statevector check, run by scripts/05_circuit_checks.py and again at the
+# start of every full-run launch (CLAUDE.md 3.6). The run refuses to train if it fails.
+equivalence: {samples: 20, tol: 1.0e-6, seed: 0}
+
+pilot: {task: ag_business_scitech, topology: circular, lrs: [0.01, 0.05, 0.1], seeds: [0, 1]}
+
+headroom:
+  min_rbf_svm_acc: 0.60         # gate: tuned RBF-SVM CV accuracy on the compressed train split (a proposal)
+  cv_folds: 5                   # outer folds (reported accuracy) and inner folds (grid search)
+  cv_seed: 0                    # fold assignment; inner folds use cv_seed + 1
+  n_jobs: -1                    # parallel grid search; -1 = all CPU cores. Set 1 if it causes trouble.
+  # The grids are nonlinearity.lr_C / svm_C / svm_gamma, so Step 3 and Step 4 tune the same models.
+
+nonlinearity:
+  predictors: [gap_abs, L3, N4]
+  controls: [L2, N3, F1]
+  n_subsamples: 30
+  subsample_frac: 0.8            # stratified, without replacement (not bootstrap: duplicates distort neighbor distances)
+  subsample_seed: 0              # subsample i uses seed subsample_seed + i (the same rows for every measure)
+  interval_percentiles: [2.5, 97.5]   # percentile interval over the subsamples
+  mfe_seed: 0                    # pymfe random_state (L3 / N4 interpolation); subsample i uses mfe_seed + i
+  pymfe_n_jobs: 2                # subsamples run in parallel; each needs a few GB of RAM at 4800 rows. 1 = sequential.
+  # The ranked gap value is the nested Step 3 value on the full train split (reused, not recomputed).
+  # gap_subsamples: false = option C (decided 2026-10-29, saves ~35 min): the gap interval is the range of the
+  # 5 paired Step 3 outer-fold differences, and the subsample stability holds the gap at its full-split value.
+  # true = option B: the gap is recomputed on every subsample with hyperparameters fixed to the Step 3 modal
+  # choice (ties: smallest C, then smallest gamma).
+  gap_subsamples: false
+  stability_ks: [6, 8]
+  cv_folds: 5
+  # Extended at the low end 2026-10-29 (the first sweep often chose the grid minimum), the same
+  # for every task and for both uses (Step 3 headroom and the Step 4 gap measure).
+  lr_C: [0.001, 0.01, 0.1, 1, 10]
+  svm_C: [0.01, 0.1, 1, 10, 100]
+  svm_gamma: [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1]
+
+capability:
+  n_samples: 2000               # random parameter draws for Meyer-Wallach (the required measure)
+  seed: 0
+  expressibility:               # optional diagnostic, off by default (CLAUDE.md 3.8)
+    enabled: false
+    pairs: 2000
+    bins: 75
+
+analysis:
+  no_signal_acc: 0.55           # a task is "no signal" if every topology's mean test accuracy is below this
+  bootstrap_resamples: 2000     # seed-bootstrap resamples (paired differences, ordering match)
+  bootstrap_seed: 0
+  verify_samples: 20            # test inputs per job re-evaluated with Qiskit by scripts/08_verify_trained_qiskit.py
+  # Required capability: lowest-capability circuit within 1 SD of the best circuit's mean
+  # test accuracy, where SD = the best circuit's SD across seeds (only option implemented).
+  required_capability_tolerance: best_circuit_sd

@@ -1,0 +1,1657 @@
+{
+  "all_pymfe_full_split": {
+    "ag_business_scitech": {
+      "c1": 1.0,
+      "c2": 0.0,
+      "cls_coef": 0.4389010458969907,
+      "density": 0.8638203589487137,
+      "f1.mean": 0.9081532970964838,
+      "f1.sd": 0.1513518451262225,
+      "f1v.mean": 0.1692436361241858,
+      "f1v.sd": NaN,
+      "f2.mean": 0.3511466983040414,
+      "f2.sd": NaN,
+      "f3.mean": 0.9385,
+      "f3.sd": NaN,
+      "f4.mean": 0.9021666666666668,
+      "f4.sd": NaN,
+      "hubs.mean": 0.7689123250020249,
+      "hubs.sd": 0.2568088315221344,
+      "l1.mean": 0.1014660230532825,
+      "l1.sd": NaN,
+      "l2.mean": 0.1313333333333333,
+      "l2.sd": NaN,
+      "l3.mean": 0.1096666666666666,
+      "l3.sd": NaN,
+      "lsc": 0.9957446388888888,
+      "n1": 0.237,
+      "n2.mean": 0.3882325726091389,
+      "n2.sd": 0.1139039589269662,
+      "n3.mean": 0.1576666666666666,
+      "n3.sd": 0.3644585397912361,
+      "n4.mean": 0.1081666666666666,
+      "n4.sd": 0.310616675891866,
+      "t1": 0.415,
+      "t2": 0.001,
+      "t3": 0.001,
+      "t4": 1.0
+    },
+    "enron_spam": {
+      "c1": 1.0,
+      "c2": 0.0,
+      "cls_coef": 0.376008692839582,
+      "density": 0.8492109796077124,
+      "f1.mean": 0.8770454014029511,
+      "f1.sd": 0.2188192040360581,
+      "f1v.mean": 0.0816488895937439,
+      "f1v.sd": NaN,
+      "f2.mean": 0.1949785654444487,
+      "f2.sd": NaN,
+      "f3.mean": 0.8263333333333334,
+      "f3.sd": NaN,
+      "f4.mean": 0.7105,
+      "f4.sd": NaN,
+      "hubs.mean": 0.7674131134111011,
+      "hubs.sd": 0.2550055677711821,
+      "l1.mean": 0.042859777105165,
+      "l1.sd": NaN,
+      "l2.mean": 0.0518333333333332,
+      "l2.sd": NaN,
+      "l3.mean": 0.0371666666666666,
+      "l3.sd": NaN,
+      "lsc": 0.9811068611111112,
+      "n1": 0.091,
+      "n2.mean": 0.2949744075177475,
+      "n2.sd": 0.1276610459535445,
+      "n3.mean": 0.058,
+      "n3.sd": 0.2337629301619905,
+      "n4.mean": 0.0361666666666666,
+      "n4.sd": 0.1867202442974354,
+      "t1": 0.1851666666666666,
+      "t2": 0.001,
+      "t3": 0.001,
+      "t4": 1.0
+    },
+    "liar": {
+      "c1": 1.0,
+      "c2": 0.0,
+      "cls_coef": 0.5356150465069996,
+      "density": 0.90191531921987,
+      "f1.mean": 0.9927503700956626,
+      "f1.sd": 0.0086823396977393,
+      "f1v.mean": 0.8461361365352076,
+      "f1v.sd": NaN,
+      "f2.mean": 0.7198081594795982,
+      "f2.sd": NaN,
+      "f3.mean": 0.9991666666666666,
+      "f3.sd": NaN,
+      "f4.mean": 0.9966666666666668,
+      "f4.sd": NaN,
+      "hubs.mean": 0.7995411951939025,
+      "hubs.sd": 0.2263720238371516,
+      "l1.mean": 0.186449267400153,
+      "l1.sd": NaN,
+      "l2.mean": 0.4111666666666667,
+      "l2.sd": NaN,
+      "l3.mean": 0.395,
+      "l3.sd": NaN,
+      "lsc": 0.99961925,
+      "n1": 0.6526666666666666,
+      "n2.mean": 0.4934200408249265,
+      "n2.sd": 0.0789463202554458,
+      "n3.mean": 0.4575,
+      "n3.sd": 0.4982319966846972,
+      "n4.mean": 0.417,
+      "n4.sd": 0.49310397002479,
+      "t1": 0.9181666666666668,
+      "t2": 0.001,
+      "t3": 0.001,
+      "t4": 1.0
+    },
+    "sst2": {
+      "c1": 1.0,
+      "c2": 0.0,
+      "cls_coef": 0.4803644656103898,
+      "density": 0.871426182141468,
+      "f1.mean": 0.9007940489979056,
+      "f1.sd": 0.2084794424912183,
+      "f1v.mean": 0.1453417757837797,
+      "f1v.sd": NaN,
+      "f2.mean": 0.3898659423864362,
+      "f2.sd": NaN,
+      "f3.mean": 0.8926666666666667,
+      "f3.sd": NaN,
+      "f4.mean": 0.8875,
+      "f4.sd": NaN,
+      "hubs.mean": 0.782199895871048,
+      "hubs.sd": 0.2367678087352548,
+      "l1.mean": 0.0830872913641942,
+      "l1.sd": NaN,
+      "l2.mean": 0.1173333333333332,
+      "l2.sd": NaN,
+      "l3.mean": 0.0763333333333333,
+      "l3.sd": NaN,
+      "lsc": 0.9975727777777778,
+      "n1": 0.264,
+      "n2.mean": 0.4138945075572326,
+      "n2.sd": 0.0928683023274978,
+      "n3.mean": 0.1731666666666666,
+      "n3.sd": 0.3784228316695628,
+      "n4.mean": 0.1281666666666666,
+      "n4.sd": 0.3343031538219935,
+      "t1": 0.4815,
+      "t2": 0.001,
+      "t3": 0.001,
+      "t4": 1.0
+    }
+  },
+  "code_sha256": {
+    "configs/default.yaml": "66b4d685bac656a558e4f994251ad094b4a552f3ba85ba00e87dc76624f549ee",
+    "scripts/01a_inspect_sources.py": "903d8885168a9af3c4838eb176eef0408a19b42776e7cf934e21c3f152fdc7cf",
+    "scripts/01b_prepare_data.py": "1011c76b23e32cb920ac29e9ba4fea78d6d3b7c5ec33f6cba6292c93a20dac06",
+    "scripts/01c_benchmark_simulators.py": "240dc305a233fdb1afb3e89eade2ce08a651c08567b2bf8b0bb8a815372ef376",
+    "scripts/01d_artifact_check.py": "7bbf5bc0162b9a0e7bc79bc12763ba2a63996a02e52ddcdee0508c1b96a9447d",
+    "scripts/02_embed.py": "70ceac3662ece22c6cf861b5a65ee486770549c892f5ec989845946856102e40",
+    "scripts/03_headroom.py": "99dbbe67e662f8380a005c21813e590b839e2beed0ec4810d871b53d8a9f7f7f",
+    "scripts/04_complexity.py": "4dbec17a7bf6a5d9b5298ac12f3a75e0c113480854aab1ba0e3ead7471ab80f3",
+    "scripts/04b_lock_prediction.py": "6fa0d5d24d6244fa46b8f41b89a3a31617fe4dd9950b8c8e55fdbe599b32d7e3",
+    "scripts/05_circuit_checks.py": "1171d383befca15cd94fa0685dc364b7ab9c79219027705e6dc9c71c2ffa4c92",
+    "scripts/06_run_vqc.py": "a97f7524dd60af10549decad7d57693c0e6530c816b09ee6c371db467876f4fc",
+    "scripts/07_analyze.py": "799ca475c31a67e160d1eefa2c6d179a42db805be9437dcaa8e572daf215a098",
+    "scripts/08_verify_trained_qiskit.py": "df9ab6fea0ff060adeafd6376cf83b4d069a1c714d623b8d7474e02dd630c562",
+    "src/qnlp_c1/__init__.py": "8eb2cfa0414e9a370e0ac4a966767d3692865b85f696adb1897aa2f24bb89d97",
+    "src/qnlp_c1/analyze.py": "5fcf4d2c73a7067bf1476592675a12f7a4794df9241a367c51a67ee8f14b8729",
+    "src/qnlp_c1/capability.py": "3c73dec120b60777573732cee82ba3ac07eed8e267b88b2f6991b550e950f817",
+    "src/qnlp_c1/circuits.py": "892b18a0bb1f1f1698280165a24440d036f3bd03cdfd7e14d793b606e50e25d1",
+    "src/qnlp_c1/cleaning.py": "5882bfaabbe98579deabc983f4411ca02500a5a4da295e326b048d76af2ac351",
+    "src/qnlp_c1/complexity.py": "ddb193ba2503a840e94a3ac2f84944adde9d8a1b1ef01441b7fa22195396b1dd",
+    "src/qnlp_c1/compress.py": "e01f9230c3e8770269511b6b246394d4efce69c74e13ca552a4cb31b90a19773",
+    "src/qnlp_c1/config.py": "09f50744522e06cf473accb9f69b2c7e0be3236314af5c09a6b0db5016e08a32",
+    "src/qnlp_c1/data.py": "2f94644135d42384e20ab1fbd6947a8ecc021c0964f5b05df8a5e95cdc06f688",
+    "src/qnlp_c1/embed.py": "94e431b71f7e31a24ad20b4c99ed21b87d1ca7c2d85a4e361db30384982fab94",
+    "src/qnlp_c1/headroom.py": "dd85400dddb9cbb7224f5db9c8fd79531977132bb08078e1ddc22d527bd39572",
+    "src/qnlp_c1/predict.py": "7666c24b817164284980c3e93db7c6b3e4a2e78296dde50b72e28a5b3c430911",
+    "src/qnlp_c1/qiskit_ml_route.py": "a042bb91f4e9f088670b3934780cff797fdcabce9f9f91a289611db32eeef0ab",
+    "src/qnlp_c1/simulator.py": "ea4f977f05d111c858feab4fd15abd40bf0c48a27fe3aec3386e547fd339e765",
+    "src/qnlp_c1/sources.py": "2842d03fd0bb3d0da2f877f2027fc663acac41193bd3ca341c43bd7ff3e9289f",
+    "src/qnlp_c1/train.py": "436795ac4d6b402b1dcab61c58ef870b6723228ac69be357d3b5e0278bc51d00",
+    "src/qnlp_c1/utils.py": "adfa57ad6f03213c849b37fbe2d28858dfc8e07a6a28cae6de3b6ad1bd150611"
+  },
+  "combination": "rank per predictor (1 = least nonlinear, ties averaged), equal-weight mean of ranks",
+  "config": {
+    "analysis": {
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 0,
+      "no_signal_acc": 0.55,
+      "required_capability_tolerance": "best_circuit_sd",
+      "verify_samples": 20
+    },
+    "artifact_check": {
+      "length_baseline_warn_acc": 0.75,
+      "lowercase": {
+        "default": true,
+        "enron_spam": false
+      },
+      "lr_C": 1.0,
+      "min_df": 3,
+      "proper_noun_share": 0.8,
+      "provenance_watchlist": [
+        "reuters",
+        "ap",
+        "afp",
+        "cp",
+        "ziff",
+        "davis",
+        "techweb",
+        "newsfactor",
+        "prnewswire",
+        "businesswire",
+        "washingtonpost",
+        "forbes",
+        "cnet",
+        "zdnet",
+        "eweek",
+        "infoworld",
+        "pcworld",
+        "quot",
+        "lt",
+        "gt",
+        "amp",
+        "nbsp",
+        "br",
+        "href",
+        "http",
+        "www",
+        "com",
+        "html",
+        "enron",
+        "ect",
+        "hou",
+        "url",
+        "email",
+        "subject",
+        "cc",
+        "fw",
+        "re"
+      ],
+      "top_words": 30,
+      "tracked_words": {
+        "ag_business_scitech": [
+          "reuters",
+          "ap",
+          "afp",
+          "cp",
+          "cbs",
+          "mw",
+          "york",
+          "forbes",
+          "ziff",
+          "newsfactor",
+          "quote",
+          "update"
+        ],
+        "enron_spam": [
+          "enron",
+          "ect",
+          "hou",
+          "COMPANY",
+          "YEAR",
+          "URL",
+          "EMAIL",
+          "cc",
+          "subject",
+          "forwarded",
+          "pm",
+          "am",
+          "ilug",
+          "charset"
+        ],
+        "liar": [],
+        "sst2": []
+      }
+    },
+    "benchmark": {
+      "agreement_samples": 3,
+      "candidate_train_per_class": [
+        1000,
+        2000,
+        3000,
+        4000
+      ],
+      "max_batch_seconds": 60,
+      "qiskit_timing_samples": 64,
+      "timing_samples": 512
+    },
+    "capability": {
+      "expressibility": {
+        "bins": 75,
+        "enabled": false,
+        "pairs": 2000
+      },
+      "n_samples": 2000,
+      "seed": 0
+    },
+    "circuit": {
+      "init_std": 0.1,
+      "layers": 2,
+      "topologies": [
+        "none",
+        "linear",
+        "circular",
+        "full"
+      ]
+    },
+    "compression": {
+      "candidate_ks": [
+        6,
+        8,
+        10
+      ],
+      "classical_variants": [
+        "pca_angle",
+        "pca"
+      ],
+      "k": 6,
+      "method": "pca",
+      "primary_variant": "pca_angle",
+      "scale_to": [
+        0,
+        3.141592653589793
+      ]
+    },
+    "datasets": {
+      "ag_business_scitech": {
+        "binary_map": {
+          "2": 0,
+          "3": 1
+        },
+        "class_names": {
+          "0": "Business",
+          "1": "Sci/Tech"
+        },
+        "cleaning": {
+          "backslash_to_space": true,
+          "fix_broken_entities": true,
+          "prefix_window_chars": 150,
+          "publisher_names": [
+            "Reuters",
+            "AP",
+            "AFP",
+            "CP",
+            "CBS.MW",
+            "Dow Jones",
+            "CNN/Money",
+            "Forbes.com",
+            "newratings.com",
+            "NewsFactor",
+            "washingtonpost.com",
+            "PC World",
+            "SPACE.com",
+            "Ziff Davis",
+            "InfoWorld",
+            "COMPUTERWORLD",
+            "USATODAY.com",
+            "IDG NEWS SERVICE",
+            "Investor's Business Daily",
+            "The Motley Fool",
+            "HealthDayNews"
+          ],
+          "strip_html_and_urls": true,
+          "strip_source_prefixes": true,
+          "strip_ticker_tags": true
+        },
+        "display_name": "AG News (Business vs Sci/Tech)",
+        "hf_attempts": [
+          {
+            "id": "fancyzhx/ag_news"
+          },
+          {
+            "id": "ag_news"
+          }
+        ],
+        "label_field": "label",
+        "text_field": "text"
+      },
+      "enron_spam": {
+        "binary_map": {
+          "0": 0,
+          "1": 1
+        },
+        "class_names": {
+          "0": "ham",
+          "1": "spam"
+        },
+        "cleaning": {
+          "company_address_patterns": [
+            "ect"
+          ],
+          "company_patterns": [
+            "enron\\w*"
+          ],
+          "company_placeholder": "COMPANY",
+          "email_placeholder": "EMAIL",
+          "lowercase": false,
+          "mask_company": true,
+          "mask_years": true,
+          "min_words": 15,
+          "notes_domains": [
+            "ect",
+            "enron",
+            "enronxgate",
+            "enron_development",
+            "ees"
+          ],
+          "remove_encoding_fragments": true,
+          "remove_header_blocks": true,
+          "remove_list_tags": true,
+          "remove_question_runs": true,
+          "replace_urls_and_emails": true,
+          "url_placeholder": "URL",
+          "year_placeholder": "YEAR",
+          "year_range": [
+            1950,
+            2029
+          ]
+        },
+        "display_name": "Enron-Spam (Enron office email vs spam)",
+        "hf_attempts": [
+          {
+            "id": "SetFit/enron_spam"
+          }
+        ],
+        "label_field": "label",
+        "label_text_field": "label_text",
+        "message_field": "message",
+        "subject_field": "subject"
+      },
+      "liar": {
+        "binary_map": {
+          "barely-true": 1,
+          "false": 1,
+          "half-true": 0,
+          "mostly-true": 0,
+          "pants-fire": 1,
+          "true": 0
+        },
+        "class_names": {
+          "0": "real",
+          "1": "fake"
+        },
+        "display_name": "LIAR (statement truthfulness)",
+        "hf_attempts": [
+          {
+            "id": "ucsbnlp/liar"
+          },
+          {
+            "id": "ucsbnlp/liar",
+            "revision": "refs/convert/parquet"
+          }
+        ],
+        "label_field": "label",
+        "local_dir": "data/raw/liar",
+        "text_field": "statement",
+        "zip_url": "https://www.cs.ucsb.edu/~william/data/liar_dataset.zip"
+      },
+      "sst2": {
+        "binary_map": {
+          "0": 0,
+          "1": 1
+        },
+        "class_names": {
+          "0": "negative",
+          "1": "positive"
+        },
+        "display_name": "SST-2 (sentence sentiment)",
+        "expected_sizes": {
+          "test": 1821,
+          "train": 6920,
+          "validation": 872
+        },
+        "hf_attempts": [
+          {
+            "id": "SetFit/sst2"
+          }
+        ],
+        "label_field": "label",
+        "size_tolerance": 0.02,
+        "text_field": "text"
+      }
+    },
+    "dedupe": {
+      "drop_conflicting_labels": true,
+      "normalize_whitespace": true
+    },
+    "embedder": {
+      "batch_size": 32,
+      "chunk_size": 1024,
+      "device": "auto",
+      "max_length": {
+        "default": 128,
+        "enron_spam": 256
+      },
+      "name": "sentence-transformers/all-mpnet-base-v2",
+      "norm_tolerance": 0.001
+    },
+    "equivalence": {
+      "samples": 20,
+      "seed": 0,
+      "tol": 1e-06
+    },
+    "headroom": {
+      "cv_folds": 5,
+      "cv_seed": 0,
+      "min_rbf_svm_acc": 0.6,
+      "n_jobs": -1
+    },
+    "nonlinearity": {
+      "controls": [
+        "L2",
+        "N3",
+        "F1"
+      ],
+      "cv_folds": 5,
+      "gap_subsamples": false,
+      "interval_percentiles": [
+        2.5,
+        97.5
+      ],
+      "lr_C": [
+        0.001,
+        0.01,
+        0.1,
+        1,
+        10
+      ],
+      "mfe_seed": 0,
+      "n_subsamples": 30,
+      "predictors": [
+        "gap_abs",
+        "L3",
+        "N4"
+      ],
+      "pymfe_n_jobs": 2,
+      "stability_ks": [
+        6,
+        8
+      ],
+      "subsample_frac": 0.8,
+      "subsample_seed": 0,
+      "svm_C": [
+        0.01,
+        0.1,
+        1,
+        10,
+        100
+      ],
+      "svm_gamma": [
+        0.001,
+        0.003,
+        0.01,
+        0.03,
+        0.1,
+        0.3,
+        1
+      ]
+    },
+    "paths": {
+      "embeddings": "data/embeddings",
+      "logs": "results/logs",
+      "predictions": "results/predictions",
+      "processed": "data/processed",
+      "raw": "data/raw",
+      "reports": "reports",
+      "results": "results"
+    },
+    "pilot": {
+      "lrs": [
+        0.01,
+        0.05,
+        0.1
+      ],
+      "seeds": [
+        0,
+        1
+      ],
+      "task": "ag_business_scitech",
+      "topology": "circular"
+    },
+    "quick": {
+      "max_epochs": 50,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    },
+    "quick_tasks": [
+      "ag_business_scitech",
+      "sst2",
+      "enron_spam"
+    ],
+    "simulator": "torch",
+    "smoke": {
+      "max_epochs": 3,
+      "patience": 1,
+      "seed": 0,
+      "task": "ag_business_scitech",
+      "topology": "full"
+    },
+    "split": {
+      "data_seed": 0,
+      "test_per_class": 1000,
+      "train_per_class": 3000,
+      "val_per_class": 500
+    },
+    "tasks": [
+      "ag_business_scitech",
+      "sst2",
+      "enron_spam",
+      "liar"
+    ],
+    "train": {
+      "batch_size": 32,
+      "lr": 0.05,
+      "max_epochs": 100,
+      "optimizer": "adam",
+      "patience": 10,
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "controls": [
+    "L2",
+    "N3",
+    "F1"
+  ],
+  "created_utc": "2026-10-29T05:22:21.767758+00:00",
+  "deviations": [
+    "LIAR (statement truthfulness) is below the headroom gate (RBF-SVM CV accuracy 0.5997 < 0.6) and is kept by the user's decision of 2026-10-29, a documented deviation from pre-registered rule 1 (CLAUDE.md Step 3)."
+  ],
+  "git_commit_at_writing": null,
+  "headroom_gate": {
+    "ag_business_scitech": {
+      "display_name": "AG News (Business vs Sci/Tech)",
+      "passes": true,
+      "rbf_svm_cv_acc": 0.8889999999999999
+    },
+    "enron_spam": {
+      "display_name": "Enron-Spam (Enron office email vs spam)",
+      "passes": true,
+      "rbf_svm_cv_acc": 0.9553333333333331
+    },
+    "liar": {
+      "display_name": "LIAR (statement truthfulness)",
+      "passes": false,
+      "rbf_svm_cv_acc": 0.5996666666666666
+    },
+    "sst2": {
+      "display_name": "SST-2 (sentence sentiment)",
+      "passes": true,
+      "rbf_svm_cv_acc": 0.8819999999999999
+    }
+  },
+  "inputs": {
+    "pool_sha256": {
+      "ag_business_scitech": "412ed414cbacbb0735a9d09e14bccb92c44c9f79b9a3bbe90581918064511e0a",
+      "enron_spam": "39a0125e8777cafbc29930a72e6205722fb2f6f9bccd168d3ff73f854f7375f2",
+      "liar": "217dda2cd4dfdc52e907cf23e7a8b00ddc12945567111f0884db7825412afd5a",
+      "sst2": "330cf4d2a18a4fd0d786d94123ef015002482513274aa20f216a63494e11a75f"
+    },
+    "step3_csv_sha256": "64d53e1d7c4b7c21aeed0ffe34e9fbc134625945856bf2d75b61a1e34993963c",
+    "step4_csv_sha256": "408b8d3067c525852a985e666ca67bc143ac0869fa42c47f3fa629ac728b7cd0"
+  },
+  "interval_percentiles": [
+    2.5,
+    97.5
+  ],
+  "k": 6,
+  "main_ordering": "all_tasks",
+  "measures_with_subsample_intervals": {
+    "pca": {
+      "ag_business_scitech": {
+        "gap_abs": {
+          "full": 0.0204999999999999,
+          "high": 0.0275,
+          "kind": "outer folds (min, max)",
+          "low": 0.0141666666666666,
+          "mean": 0.0204999999999999,
+          "n": 5
+        },
+        "gap_fold_sd": {
+          "full": 0.0053229064742238,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0053229064742238,
+          "n": 5
+        },
+        "lin_acc": {
+          "full": 0.8676666666666668,
+          "high": 0.8816666666666667,
+          "kind": "outer folds (min, max)",
+          "low": 0.8541666666666666,
+          "mean": 0.8676666666666668,
+          "n": 5
+        },
+        "nonlin_acc": {
+          "full": 0.8881666666666668,
+          "high": 0.8958333333333334,
+          "kind": "outer folds (min, max)",
+          "low": 0.8816666666666667,
+          "mean": 0.8881666666666668,
+          "n": 5
+        },
+        "rel_err_reduction": {
+          "full": 0.1549118387909318,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.1549118387909318,
+          "n": 5
+        }
+      },
+      "enron_spam": {
+        "gap_abs": {
+          "full": 0.0108333333333332,
+          "high": 0.0158333333333333,
+          "kind": "outer folds (min, max)",
+          "low": 0.0058333333333333,
+          "mean": 0.0108333333333332,
+          "n": 5
+        },
+        "gap_fold_sd": {
+          "full": 0.0041247895569215,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0041247895569215,
+          "n": 5
+        },
+        "lin_acc": {
+          "full": 0.948,
+          "high": 0.9558333333333332,
+          "kind": "outer folds (min, max)",
+          "low": 0.9383333333333334,
+          "mean": 0.948,
+          "n": 5
+        },
+        "nonlin_acc": {
+          "full": 0.9588333333333332,
+          "high": 0.9641666666666666,
+          "kind": "outer folds (min, max)",
+          "low": 0.9441666666666668,
+          "mean": 0.9588333333333332,
+          "n": 5
+        },
+        "rel_err_reduction": {
+          "full": 0.2083333333333315,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.2083333333333315,
+          "n": 5
+        }
+      },
+      "liar": {
+        "gap_abs": {
+          "full": 0.0065,
+          "high": 0.0124999999999999,
+          "kind": "outer folds (min, max)",
+          "low": 0.0008333333333333,
+          "mean": 0.0065,
+          "n": 5
+        },
+        "gap_fold_sd": {
+          "full": 0.0050826502273256,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0050826502273256,
+          "n": 5
+        },
+        "lin_acc": {
+          "full": 0.5898333333333333,
+          "high": 0.6016666666666667,
+          "kind": "outer folds (min, max)",
+          "low": 0.5766666666666667,
+          "mean": 0.5898333333333333,
+          "n": 5
+        },
+        "nonlin_acc": {
+          "full": 0.5963333333333334,
+          "high": 0.6141666666666666,
+          "kind": "outer folds (min, max)",
+          "low": 0.5833333333333334,
+          "mean": 0.5963333333333334,
+          "n": 5
+        },
+        "rel_err_reduction": {
+          "full": 0.0158472165786267,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0158472165786267,
+          "n": 5
+        }
+      },
+      "sst2": {
+        "gap_abs": {
+          "full": -0.0004999999999999,
+          "high": 0.0033333333333332,
+          "kind": "outer folds (min, max)",
+          "low": -0.0033333333333334,
+          "mean": -0.0004999999999999,
+          "n": 5
+        },
+        "gap_fold_sd": {
+          "full": 0.0028625940062196,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0028625940062196,
+          "n": 5
+        },
+        "lin_acc": {
+          "full": 0.8825,
+          "high": 0.8916666666666667,
+          "kind": "outer folds (min, max)",
+          "low": 0.8708333333333333,
+          "mean": 0.8825,
+          "n": 5
+        },
+        "nonlin_acc": {
+          "full": 0.882,
+          "high": 0.8933333333333333,
+          "kind": "outer folds (min, max)",
+          "low": 0.8691666666666666,
+          "mean": 0.882,
+          "n": 5
+        },
+        "rel_err_reduction": {
+          "full": -0.0042553191489357,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": -0.0042553191489357,
+          "n": 5
+        }
+      }
+    },
+    "pca_angle": {
+      "ag_business_scitech": {
+        "F1": {
+          "full": 0.9081532970964838,
+          "high": 0.9098607671596645,
+          "kind": "subsamples",
+          "low": 0.9066344183011631,
+          "mean": 0.9079597959649036,
+          "n": 30
+        },
+        "L2": {
+          "full": 0.1313333333333333,
+          "high": 0.13721874999999994,
+          "kind": "subsamples",
+          "low": 0.12744270833333327,
+          "mean": 0.1310208333333333,
+          "n": 30
+        },
+        "L3": {
+          "full": 0.1096666666666666,
+          "high": 0.1140781249999999,
+          "kind": "subsamples",
+          "low": 0.0948281249999999,
+          "mean": 0.10498611111111106,
+          "n": 30
+        },
+        "N3": {
+          "full": 0.1576666666666666,
+          "high": 0.16286458333333328,
+          "kind": "subsamples",
+          "low": 0.1514322916666666,
+          "mean": 0.15722916666666661,
+          "n": 30
+        },
+        "N4": {
+          "full": 0.1081666666666666,
+          "high": 0.1276927083333333,
+          "kind": "subsamples",
+          "low": 0.10596354166666666,
+          "mean": 0.11662499999999996,
+          "n": 30
+        },
+        "gap_abs": {
+          "full": 0.0211666666666664,
+          "high": 0.0258333333333333,
+          "kind": "outer folds (min, max)",
+          "low": 0.0158333333333332,
+          "mean": 0.0211666666666664,
+          "n": 5
+        },
+        "gap_fold_sd": {
+          "full": 0.0041915921133198,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0041915921133198,
+          "n": 5
+        },
+        "lin_acc": {
+          "full": 0.8678333333333335,
+          "high": 0.8816666666666667,
+          "kind": "outer folds (min, max)",
+          "low": 0.855,
+          "mean": 0.8678333333333335,
+          "n": 5
+        },
+        "nonlin_acc": {
+          "full": 0.8889999999999999,
+          "high": 0.8975,
+          "kind": "outer folds (min, max)",
+          "low": 0.88,
+          "mean": 0.8889999999999999,
+          "n": 5
+        },
+        "rel_err_reduction": {
+          "full": 0.1601513240857487,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.1601513240857487,
+          "n": 5
+        }
+      },
+      "enron_spam": {
+        "F1": {
+          "full": 0.8770454014029511,
+          "high": 0.8822468321811255,
+          "kind": "subsamples",
+          "low": 0.8757414129540156,
+          "mean": 0.8781092116375611,
+          "n": 30
+        },
+        "L2": {
+          "full": 0.0518333333333332,
+          "high": 0.061406249999999885,
+          "kind": "subsamples",
+          "low": 0.04838541666666664,
+          "mean": 0.05401388888888884,
+          "n": 30
+        },
+        "L3": {
+          "full": 0.0371666666666666,
+          "high": 0.04359895833333333,
+          "kind": "subsamples",
+          "low": 0.03096354166666663,
+          "mean": 0.037805555555555516,
+          "n": 30
+        },
+        "N3": {
+          "full": 0.058,
+          "high": 0.06678645833333328,
+          "kind": "subsamples",
+          "low": 0.055718749999999956,
+          "mean": 0.0610833333333333,
+          "n": 30
+        },
+        "N4": {
+          "full": 0.0361666666666666,
+          "high": 0.04608333333333331,
+          "kind": "subsamples",
+          "low": 0.029843749999999943,
+          "mean": 0.03931249999999996,
+          "n": 30
+        },
+        "gap_abs": {
+          "full": 0.0084999999999997,
+          "high": 0.0133333333333334,
+          "kind": "outer folds (min, max)",
+          "low": 0.0033333333333332,
+          "mean": 0.0084999999999997,
+          "n": 5
+        },
+        "gap_fold_sd": {
+          "full": 0.0039703764165239,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0039703764165239,
+          "n": 5
+        },
+        "lin_acc": {
+          "full": 0.9468333333333334,
+          "high": 0.9541666666666668,
+          "kind": "outer folds (min, max)",
+          "low": 0.9383333333333334,
+          "mean": 0.9468333333333334,
+          "n": 5
+        },
+        "nonlin_acc": {
+          "full": 0.9553333333333331,
+          "high": 0.9625,
+          "kind": "outer folds (min, max)",
+          "low": 0.9416666666666668,
+          "mean": 0.9553333333333331,
+          "n": 5
+        },
+        "rel_err_reduction": {
+          "full": 0.1598746081504654,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.1598746081504654,
+          "n": 5
+        }
+      },
+      "liar": {
+        "F1": {
+          "full": 0.9927503700956626,
+          "high": 0.9934320827688053,
+          "kind": "subsamples",
+          "low": 0.9918089760417808,
+          "mean": 0.9927644330366706,
+          "n": 30
+        },
+        "L2": {
+          "full": 0.4111666666666667,
+          "high": 0.4188333333333334,
+          "kind": "subsamples",
+          "low": 0.4067135416666667,
+          "mean": 0.41256944444444443,
+          "n": 30
+        },
+        "L3": {
+          "full": 0.395,
+          "high": 0.4076197916666666,
+          "kind": "subsamples",
+          "low": 0.38211458333333337,
+          "mean": 0.3935555555555555,
+          "n": 30
+        },
+        "N3": {
+          "full": 0.4575,
+          "high": 0.47599479166666664,
+          "kind": "subsamples",
+          "low": 0.450984375,
+          "mean": 0.46098611111111115,
+          "n": 30
+        },
+        "N4": {
+          "full": 0.417,
+          "high": 0.4366145833333333,
+          "kind": "subsamples",
+          "low": 0.4059114583333333,
+          "mean": 0.42177777777777775,
+          "n": 30
+        },
+        "gap_abs": {
+          "full": 0.0114999999999999,
+          "high": 0.0183333333333333,
+          "kind": "outer folds (min, max)",
+          "low": 0.0058333333333333,
+          "mean": 0.0114999999999999,
+          "n": 5
+        },
+        "gap_fold_sd": {
+          "full": 0.0046547466812562,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0046547466812562,
+          "n": 5
+        },
+        "lin_acc": {
+          "full": 0.5881666666666666,
+          "high": 0.6,
+          "kind": "outer folds (min, max)",
+          "low": 0.5766666666666667,
+          "mean": 0.5881666666666666,
+          "n": 5
+        },
+        "nonlin_acc": {
+          "full": 0.5996666666666666,
+          "high": 0.6183333333333333,
+          "kind": "outer folds (min, max)",
+          "low": 0.5866666666666667,
+          "mean": 0.5996666666666666,
+          "n": 5
+        },
+        "rel_err_reduction": {
+          "full": 0.0279239174423309,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0279239174423309,
+          "n": 5
+        }
+      },
+      "sst2": {
+        "F1": {
+          "full": 0.9007940489979056,
+          "high": 0.9019206224202395,
+          "kind": "subsamples",
+          "low": 0.9000953161077923,
+          "mean": 0.9008717799998998,
+          "n": 30
+        },
+        "L2": {
+          "full": 0.1173333333333332,
+          "high": 0.11947916666666655,
+          "kind": "subsamples",
+          "low": 0.11384374999999995,
+          "mean": 0.11665972222222219,
+          "n": 30
+        },
+        "L3": {
+          "full": 0.0763333333333333,
+          "high": 0.08445312499999993,
+          "kind": "subsamples",
+          "low": 0.07158333333333333,
+          "mean": 0.0782708333333333,
+          "n": 30
+        },
+        "N3": {
+          "full": 0.1731666666666666,
+          "high": 0.18771354166666662,
+          "kind": "subsamples",
+          "low": 0.1689739583333333,
+          "mean": 0.17631249999999993,
+          "n": 30
+        },
+        "N4": {
+          "full": 0.1281666666666666,
+          "high": 0.14492708333333332,
+          "kind": "subsamples",
+          "low": 0.12270312499999995,
+          "mean": 0.1326597222222222,
+          "n": 30
+        },
+        "gap_abs": {
+          "full": -0.0005,
+          "high": 0.0016666666666667,
+          "kind": "outer folds (min, max)",
+          "low": -0.005,
+          "mean": -0.0005,
+          "n": 5
+        },
+        "gap_fold_sd": {
+          "full": 0.0027386127875258,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": 0.0027386127875258,
+          "n": 5
+        },
+        "lin_acc": {
+          "full": 0.8825,
+          "high": 0.8916666666666667,
+          "kind": "outer folds (min, max)",
+          "low": 0.8708333333333333,
+          "mean": 0.8825,
+          "n": 5
+        },
+        "nonlin_acc": {
+          "full": 0.8819999999999999,
+          "high": 0.8933333333333333,
+          "kind": "outer folds (min, max)",
+          "low": 0.87,
+          "mean": 0.8819999999999999,
+          "n": 5
+        },
+        "rel_err_reduction": {
+          "full": -0.0042553191489366,
+          "high": NaN,
+          "kind": "outer folds (min, max)",
+          "low": NaN,
+          "mean": -0.0042553191489366,
+          "n": 5
+        }
+      }
+    }
+  },
+  "notes": [
+    "L3 and N4 both use interpolated points: the combined score counts interpolation nonlinearity twice.",
+    "Checkpoint 2: L3 and N4 order the tasks exactly like their difficulty controls L2 and N3, so the main ordering partly tracks task difficulty. The gap-only orderings are locked as secondary predictions for that reason (decided 2026-10-29, before any VQC run).",
+    "The pymfe invariance check differs by 1/6000 (one point) in L1/L2/L3 or cls_coef for three tasks: rounding between near-identical inputs; the pca robustness ordering is identical.",
+    "The ranked gap is the nested Step 3 value on the full train split. Option C: its interval is the range of the paired Step 3 outer-fold differences, and the subsample stability varies L3 and N4 with the gap held at its full-split value.",
+    "Grids were not extended after Step 3: the SVM gamma often sits at the grid maximum for AG News and Enron-Spam (stated limitation)."
+  ],
+  "orderings": {
+    "all_tasks": {
+      "ordering_least_to_most_nonlinear": [
+        [
+          "enron_spam"
+        ],
+        [
+          "sst2"
+        ],
+        [
+          "ag_business_scitech"
+        ],
+        [
+          "liar"
+        ]
+      ],
+      "ordering_text": "Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)  <  LIAR (statement truthfulness)",
+      "other_k": {
+        "8": {
+          "combined_score": {
+            "ag_business_scitech": 3.0,
+            "enron_spam": 1.6666666666666667,
+            "liar": 3.3333333333333335,
+            "sst2": 2.0
+          },
+          "kendall_tau_vs_main": 1.0,
+          "ordering": [
+            [
+              "enron_spam"
+            ],
+            [
+              "sst2"
+            ],
+            [
+              "ag_business_scitech"
+            ],
+            [
+              "liar"
+            ]
+          ]
+        }
+      },
+      "per_task": {
+        "ag_business_scitech": {
+          "L3": 0.1096666666666666,
+          "N4": 0.1081666666666666,
+          "combined_score": 3.0,
+          "gap_abs": 0.0211666666666664,
+          "rank_L3": 3.0,
+          "rank_N4": 2.0,
+          "rank_gap_abs": 4.0
+        },
+        "enron_spam": {
+          "L3": 0.0371666666666666,
+          "N4": 0.0361666666666666,
+          "combined_score": 1.3333333333333333,
+          "gap_abs": 0.0084999999999997,
+          "rank_L3": 1.0,
+          "rank_N4": 1.0,
+          "rank_gap_abs": 2.0
+        },
+        "liar": {
+          "L3": 0.395,
+          "N4": 0.417,
+          "combined_score": 3.6666666666666665,
+          "gap_abs": 0.0114999999999999,
+          "rank_L3": 4.0,
+          "rank_N4": 4.0,
+          "rank_gap_abs": 3.0
+        },
+        "sst2": {
+          "L3": 0.0763333333333333,
+          "N4": 0.1281666666666666,
+          "combined_score": 2.0,
+          "gap_abs": -0.0005,
+          "rank_L3": 2.0,
+          "rank_N4": 3.0,
+          "rank_gap_abs": 1.0
+        }
+      },
+      "predicted_score": {
+        "ag_business_scitech": 3.0,
+        "enron_spam": 1.3333333333333333,
+        "liar": 3.6666666666666665,
+        "sst2": 2.0
+      },
+      "predicted_score_name": "combined_score",
+      "predictors": [
+        "gap_abs",
+        "L3",
+        "N4"
+      ],
+      "robustness_variants": {
+        "pca": {
+          "combined_score": {
+            "ag_business_scitech": 3.0,
+            "enron_spam": 1.6666666666666667,
+            "liar": 3.3333333333333335,
+            "sst2": 2.0
+          },
+          "kendall_tau_vs_main": 1.0,
+          "ordering": [
+            [
+              "enron_spam"
+            ],
+            [
+              "sst2"
+            ],
+            [
+              "ag_business_scitech"
+            ],
+            [
+              "liar"
+            ]
+          ]
+        }
+      },
+      "role": "main",
+      "subsample_stability": {
+        "n": 30,
+        "same_ordering": 30,
+        "tau_median": 1.0,
+        "tau_min": 1.0
+      },
+      "tasks": [
+        "ag_business_scitech",
+        "sst2",
+        "enron_spam",
+        "liar"
+      ]
+    },
+    "gap_only_all_tasks": {
+      "ordering_least_to_most_nonlinear": [
+        [
+          "sst2"
+        ],
+        [
+          "enron_spam"
+        ],
+        [
+          "liar"
+        ],
+        [
+          "ag_business_scitech"
+        ]
+      ],
+      "ordering_text": "SST-2 (sentence sentiment)  <  Enron-Spam (Enron office email vs spam)  <  LIAR (statement truthfulness)  <  AG News (Business vs Sci/Tech)",
+      "other_k": {
+        "8": {
+          "combined_score": {
+            "ag_business_scitech": 4.0,
+            "enron_spam": 3.0,
+            "liar": 2.0,
+            "sst2": 1.0
+          },
+          "kendall_tau_vs_main": 0.6666666666666669,
+          "ordering": [
+            [
+              "sst2"
+            ],
+            [
+              "liar"
+            ],
+            [
+              "enron_spam"
+            ],
+            [
+              "ag_business_scitech"
+            ]
+          ]
+        }
+      },
+      "per_task": {
+        "ag_business_scitech": {
+          "combined_score": 4.0,
+          "gap_abs": 0.0211666666666664,
+          "rank_gap_abs": 4.0
+        },
+        "enron_spam": {
+          "combined_score": 2.0,
+          "gap_abs": 0.0084999999999997,
+          "rank_gap_abs": 2.0
+        },
+        "liar": {
+          "combined_score": 3.0,
+          "gap_abs": 0.0114999999999999,
+          "rank_gap_abs": 3.0
+        },
+        "sst2": {
+          "combined_score": 1.0,
+          "gap_abs": -0.0005,
+          "rank_gap_abs": 1.0
+        }
+      },
+      "predicted_score": {
+        "ag_business_scitech": 0.0211666666666664,
+        "enron_spam": 0.0084999999999997,
+        "liar": 0.0114999999999999,
+        "sst2": -0.0005
+      },
+      "predicted_score_name": "gap_abs",
+      "predictors": [
+        "gap_abs"
+      ],
+      "robustness_variants": {
+        "pca": {
+          "combined_score": {
+            "ag_business_scitech": 4.0,
+            "enron_spam": 3.0,
+            "liar": 2.0,
+            "sst2": 1.0
+          },
+          "kendall_tau_vs_main": 0.6666666666666669,
+          "ordering": [
+            [
+              "sst2"
+            ],
+            [
+              "liar"
+            ],
+            [
+              "enron_spam"
+            ],
+            [
+              "ag_business_scitech"
+            ]
+          ]
+        }
+      },
+      "role": "secondary",
+      "subsample_stability": null,
+      "tasks": [
+        "ag_business_scitech",
+        "sst2",
+        "enron_spam",
+        "liar"
+      ]
+    },
+    "gap_only_gate_passing_tasks": {
+      "ordering_least_to_most_nonlinear": [
+        [
+          "sst2"
+        ],
+        [
+          "enron_spam"
+        ],
+        [
+          "ag_business_scitech"
+        ]
+      ],
+      "ordering_text": "SST-2 (sentence sentiment)  <  Enron-Spam (Enron office email vs spam)  <  AG News (Business vs Sci/Tech)",
+      "other_k": {
+        "8": {
+          "combined_score": {
+            "ag_business_scitech": 3.0,
+            "enron_spam": 2.0,
+            "sst2": 1.0
+          },
+          "kendall_tau_vs_main": 1.0,
+          "ordering": [
+            [
+              "sst2"
+            ],
+            [
+              "enron_spam"
+            ],
+            [
+              "ag_business_scitech"
+            ]
+          ]
+        }
+      },
+      "per_task": {
+        "ag_business_scitech": {
+          "combined_score": 3.0,
+          "gap_abs": 0.0211666666666664,
+          "rank_gap_abs": 3.0
+        },
+        "enron_spam": {
+          "combined_score": 2.0,
+          "gap_abs": 0.0084999999999997,
+          "rank_gap_abs": 2.0
+        },
+        "sst2": {
+          "combined_score": 1.0,
+          "gap_abs": -0.0005,
+          "rank_gap_abs": 1.0
+        }
+      },
+      "predicted_score": {
+        "ag_business_scitech": 0.0211666666666664,
+        "enron_spam": 0.0084999999999997,
+        "sst2": -0.0005
+      },
+      "predicted_score_name": "gap_abs",
+      "predictors": [
+        "gap_abs"
+      ],
+      "robustness_variants": {
+        "pca": {
+          "combined_score": {
+            "ag_business_scitech": 3.0,
+            "enron_spam": 2.0,
+            "sst2": 1.0
+          },
+          "kendall_tau_vs_main": 1.0,
+          "ordering": [
+            [
+              "sst2"
+            ],
+            [
+              "enron_spam"
+            ],
+            [
+              "ag_business_scitech"
+            ]
+          ]
+        }
+      },
+      "role": "secondary",
+      "subsample_stability": null,
+      "tasks": [
+        "ag_business_scitech",
+        "sst2",
+        "enron_spam"
+      ]
+    },
+    "gate_passing_tasks": {
+      "ordering_least_to_most_nonlinear": [
+        [
+          "enron_spam"
+        ],
+        [
+          "sst2"
+        ],
+        [
+          "ag_business_scitech"
+        ]
+      ],
+      "ordering_text": "Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)",
+      "other_k": {
+        "8": {
+          "combined_score": {
+            "ag_business_scitech": 2.6666666666666665,
+            "enron_spam": 1.3333333333333333,
+            "sst2": 2.0
+          },
+          "kendall_tau_vs_main": 1.0,
+          "ordering": [
+            [
+              "enron_spam"
+            ],
+            [
+              "sst2"
+            ],
+            [
+              "ag_business_scitech"
+            ]
+          ]
+        }
+      },
+      "per_task": {
+        "ag_business_scitech": {
+          "L3": 0.1096666666666666,
+          "N4": 0.1081666666666666,
+          "combined_score": 2.6666666666666665,
+          "gap_abs": 0.0211666666666664,
+          "rank_L3": 3.0,
+          "rank_N4": 2.0,
+          "rank_gap_abs": 3.0
+        },
+        "enron_spam": {
+          "L3": 0.0371666666666666,
+          "N4": 0.0361666666666666,
+          "combined_score": 1.3333333333333333,
+          "gap_abs": 0.0084999999999997,
+          "rank_L3": 1.0,
+          "rank_N4": 1.0,
+          "rank_gap_abs": 2.0
+        },
+        "sst2": {
+          "L3": 0.0763333333333333,
+          "N4": 0.1281666666666666,
+          "combined_score": 2.0,
+          "gap_abs": -0.0005,
+          "rank_L3": 2.0,
+          "rank_N4": 3.0,
+          "rank_gap_abs": 1.0
+        }
+      },
+      "predicted_score": {
+        "ag_business_scitech": 2.6666666666666665,
+        "enron_spam": 1.3333333333333333,
+        "sst2": 2.0
+      },
+      "predicted_score_name": "combined_score",
+      "predictors": [
+        "gap_abs",
+        "L3",
+        "N4"
+      ],
+      "robustness_variants": {
+        "pca": {
+          "combined_score": {
+            "ag_business_scitech": 2.6666666666666665,
+            "enron_spam": 1.3333333333333333,
+            "sst2": 2.0
+          },
+          "kendall_tau_vs_main": 1.0,
+          "ordering": [
+            [
+              "enron_spam"
+            ],
+            [
+              "sst2"
+            ],
+            [
+              "ag_business_scitech"
+            ]
+          ]
+        }
+      },
+      "role": "secondary",
+      "subsample_stability": {
+        "n": 30,
+        "same_ordering": 30,
+        "tau_median": 1.0,
+        "tau_min": 1.0
+      },
+      "tasks": [
+        "ag_business_scitech",
+        "sst2",
+        "enron_spam"
+      ]
+    }
+  },
+  "payload_sha256": "e502c71ff2106882423a019398a5b39eeccde34401ef312cf53a8cc7c31f6f4d",
+  "predictors": [
+    "gap_abs",
+    "L3",
+    "N4"
+  ],
+  "primary_variant": "pca_angle",
+  "pymfe_invariance_pca_vs_pca_angle": {
+    "ag_business_scitech": {
+      "differing": [
+        "cls_coef",
+        "l3.mean"
+      ],
+      "used_max_abs_diff": 0.00016666666666668994
+    },
+    "enron_spam": {
+      "differing": [
+        "l1.mean",
+        "l2.mean",
+        "l3.mean"
+      ],
+      "used_max_abs_diff": 0.00016666666666680097
+    },
+    "liar": {
+      "differing": [],
+      "used_max_abs_diff": 9.523937194444443e-11
+    },
+    "sst2": {
+      "differing": [
+        "l1.mean",
+        "l2.mean"
+      ],
+      "used_max_abs_diff": 0.00016666666666660668
+    }
+  },
+  "replaces": [],
+  "status": "LOCKED PREDICTION (CLAUDE.md rule 2). Written before any VQC run. Never edit this file.",
+  "train_per_class": 3000
+}

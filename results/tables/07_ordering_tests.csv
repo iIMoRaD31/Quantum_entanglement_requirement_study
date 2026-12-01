@@ -1,0 +1,5 @@
+ordering,role,n_tasks,spearman,kendall,exact_match,consistent,boot_exact,boot_consistent,left_out
+all_tasks,main,4,0.316227766016838,0.18257418583505539,False,False,0.0,0.1275,
+gap_only_all_tasks,secondary,4,0.9486832980505139,0.9128709291752769,False,True,0.0845,0.82,
+gap_only_gate_passing_tasks,secondary,3,1.0,1.0,True,True,0.491,0.951,
+gate_passing_tasks,secondary,3,0.5,0.33333333333333337,False,False,0.0425,0.3845,

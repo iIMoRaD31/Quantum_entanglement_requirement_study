@@ -1,0 +1,99 @@
+
+==============================================================================
+Task: enron_spam = Enron-Spam (Enron office email vs spam)
+==============================================================================
+  train 2000 rows, val 500 rows (sizes from config: {'train': 1000, 'val': 250, 'test': 500})
+  validation accuracy, bag-of-words LR (C=1.0, lowercase=False, vocabulary 9403): 0.954
+  validation accuracy, text-length-only LR: 0.440
+  note: only 0.00% of letters are uppercase (lowercased source); the proper-noun heuristic is skipped for this task
+
+  top 30 words predicting class 1 (spam):
+    word                    coef in class1 in class0  flags
+    your                   +0.79     0.603     0.344  
+    here                   +0.77     0.357     0.134  
+    no                     +0.73     0.309     0.165  
+    best                   +0.72     0.179     0.091  
+    more                   +0.69     0.312     0.161  
+    only                   +0.62     0.206     0.128  
+    software               +0.62     0.089     0.021  
+    mobile                 +0.58     0.042     0.011  
+    off                    +0.52     0.072     0.070  
+    product                +0.51     0.076     0.026  
+    company                +0.51     0.143     0.087  
+    home                   +0.50     0.111     0.036  
+    our                    +0.49     0.417     0.274  
+    girls                  +0.47     0.018     0.001  
+    free                   +0.47     0.149     0.077  
+    big                    +0.46     0.033     0.019  
+    less                   +0.45     0.059     0.035  
+    save                   +0.45     0.096     0.012  
+    rolex                  +0.44     0.018     0.000  
+    evening                +0.44     0.005     0.025  
+    remove                 +0.44     0.066     0.011  
+    site                   +0.43     0.116     0.035  
+    us                     +0.42     0.236     0.181  
+    now                    +0.42     0.253     0.106  
+    goodbye                +0.41     0.004     0.001  
+    up                     +0.41     0.224     0.211  
+    take                   +0.41     0.126     0.091  
+    xp                     +0.41     0.048     0.000  
+    viagra                 +0.41     0.065     0.000  
+    meds                   +0.40     0.041     0.000  
+
+  top 30 words predicting class 0 (ham):
+    word                    coef in class1 in class0  flags
+    COMPANY                -1.77     0.000     0.309  
+    thanks                 -1.48     0.054     0.335  
+    attached               -1.29     0.025     0.196  
+    louise                 -1.14     0.000     0.091  
+    vince                  -1.13     0.003     0.173  
+    713                    -0.85     0.000     0.120  number/code
+    meeting                -0.76     0.009     0.149  
+    doc                    -0.73     0.003     0.046  
+    fw                     -0.73     0.012     0.089  watchlist
+    will                   -0.72     0.286     0.475  
+    hourahead              -0.71     0.000     0.055  
+    hpl                    -0.67     0.000     0.076  
+    meter                  -0.66     0.001     0.056  
+    xls                    -0.65     0.001     0.039  
+    call                   -0.65     0.044     0.173  
+    mark                   -0.61     0.007     0.077  
+    deal                   -0.58     0.026     0.137  
+    week                   -0.55     0.056     0.153  
+    sure                   -0.53     0.023     0.074  
+    group                  -0.53     0.043     0.155  
+    please                 -0.51     0.269     0.453  
+    draft                  -0.51     0.002     0.039  
+    see                    -0.51     0.122     0.179  
+    neon                   -0.50     0.000     0.003  
+    him                    -0.50     0.027     0.067  
+    bob                    -0.49     0.000     0.047  
+    list                   -0.49     0.099     0.080  
+    article                -0.48     0.005     0.017  
+    daily                  -0.47     0.011     0.048  
+    request                -0.47     0.040     0.067  
+
+  tracked words (artifact_check.tracked_words; rank 1 = most predictive; vocabulary 9403):
+    word              coef      rank spam       rank ham    in spam     in ham  verdict
+    enron                               -              -          -          -  absent (or below min_df)
+    ect              +0.02           2851           6553      0.002      0.002  not in the top lists
+    hou              +0.01           3694           5710      0.003      0.000  not in the top lists
+    COMPANY          -1.77           9403              1      0.000      0.309  STRONG (top 30 for ham)
+    YEAR             -0.29           9277            127      0.214      0.273  not in the top lists
+    URL              +0.19            227           9177      0.385      0.122  not in the top lists
+    EMAIL            -0.00           7098           2306      0.182      0.161  not in the top lists
+    cc               +0.00           4527           4877      0.004      0.003  not in the top lists
+    subject          +0.20            201           9203      0.065      0.029  not in the top lists
+    forwarded        -0.02           7851           1553      0.000      0.022  not in the top lists
+    pm               -0.31           9287            117      0.010      0.066  not in the top lists
+    am               -0.36           9332             72      0.077      0.189  not in the top lists
+    ilug                                -              -          -          -  absent (or below min_df)
+    charset                             -              -          -          -  absent (or below min_df)
+
+==============================================================================
+Warnings to review (heuristics, not verdicts)
+==============================================================================
+  Enron-Spam (Enron office email vs spam): OK
+    WARNING top word for class 0 '713': number/code
+    WARNING top word for class 0 'fw': watchlist
+    WARNING tracked word 'COMPANY' is still STRONG (top 30 for ham); ask before cleaning further

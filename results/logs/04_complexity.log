@@ -1,0 +1,239 @@
+
+==============================================================================
+Settings
+==============================================================================
+  k = 6 (main), other k for the stability check: [8]; train split 3000 per class
+  variants: ['pca_angle', 'pca'] (primary: pca_angle); predictors ['gap_abs', 'L3', 'N4']; controls ['L2', 'N3', 'F1']
+  subsamples: 30 x 80% stratified, without replacement, seeds 0..29; pymfe 0.4.4, 2 in parallel
+  results: /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/results/tables/04_complexity_train3000.csv
+
+==============================================================================
+1. Gap on the full training split (from Step 3, nested CV)
+==============================================================================
+  AG News (Business vs Sci/Tech)             k=6 pca_angle LR 0.8678  SVM 0.8890  gap +0.0212 (paired fold SD 0.0042)  rel. error reduction +0.160
+  AG News (Business vs Sci/Tech)             k=6 pca       LR 0.8677  SVM 0.8882  gap +0.0205 (paired fold SD 0.0053)  rel. error reduction +0.155
+  SST-2 (sentence sentiment)                 k=6 pca_angle LR 0.8825  SVM 0.8820  gap -0.0005 (paired fold SD 0.0027)  rel. error reduction -0.004
+  SST-2 (sentence sentiment)                 k=6 pca       LR 0.8825  SVM 0.8820  gap -0.0005 (paired fold SD 0.0029)  rel. error reduction -0.004
+  Enron-Spam (Enron office email vs spam)    k=6 pca_angle LR 0.9468  SVM 0.9553  gap +0.0085 (paired fold SD 0.0040)  rel. error reduction +0.160
+  Enron-Spam (Enron office email vs spam)    k=6 pca       LR 0.9480  SVM 0.9588  gap +0.0108 (paired fold SD 0.0041)  rel. error reduction +0.208
+  LIAR (statement truthfulness)              k=6 pca_angle LR 0.5882  SVM 0.5997  gap +0.0115 (paired fold SD 0.0047)  rel. error reduction +0.028
+  LIAR (statement truthfulness)              k=6 pca       LR 0.5898  SVM 0.5963  gap +0.0065 (paired fold SD 0.0051)  rel. error reduction +0.016
+
+==============================================================================
+2. Gap on the subsamples: skipped (option C; interval = range over the Step 3 outer folds)
+==============================================================================
+
+==============================================================================
+3. pymfe complexity measures on the full training split
+==============================================================================
+  AG News (Business vs Sci/Tech)             k=6 pca_angle 34 values (7 NaN) in 29s
+  AG News (Business vs Sci/Tech)             k=6 pca       34 values (7 NaN) in 25s
+  AG News (Business vs Sci/Tech)             k=8 pca_angle 34 values (7 NaN) in 25s
+  SST-2 (sentence sentiment)                 k=6 pca_angle 34 values (7 NaN) in 24s
+  SST-2 (sentence sentiment)                 k=6 pca       34 values (7 NaN) in 24s
+  SST-2 (sentence sentiment)                 k=8 pca_angle 34 values (7 NaN) in 24s
+  Enron-Spam (Enron office email vs spam)    k=6 pca_angle 34 values (7 NaN) in 24s
+  Enron-Spam (Enron office email vs spam)    k=6 pca       34 values (7 NaN) in 26s
+  Enron-Spam (Enron office email vs spam)    k=8 pca_angle 34 values (7 NaN) in 25s
+  LIAR (statement truthfulness)              k=6 pca_angle 34 values (7 NaN) in 22s
+  LIAR (statement truthfulness)              k=6 pca       34 values (7 NaN) in 22s
+  LIAR (statement truthfulness)              k=8 pca_angle 34 values (7 NaN) in 23s
+
+==============================================================================
+4. pymfe on the 30 subsamples, variant pca_angle, k=6 (2 in parallel)
+==============================================================================
+  AG News (Business vs Sci/Tech): 0 saved, 30 to do
+    subsamples [0, 1] done in 23s; 117 subsample runs left in all tasks (about 0.4 h at this pace)
+    subsamples [2, 3] done in 17s; 115 subsample runs left in all tasks (about 0.3 h at this pace)
+    subsamples [4, 5] done in 17s; 113 subsample runs left in all tasks (about 0.3 h at this pace)
+    subsamples [6, 7] done in 16s; 111 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [8, 9] done in 16s; 109 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [10, 11] done in 16s; 107 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [12, 13] done in 16s; 105 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [14, 15] done in 16s; 103 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [16, 17] done in 16s; 101 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [18, 19] done in 16s; 99 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [20, 21] done in 16s; 97 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [22, 23] done in 16s; 95 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [24, 25] done in 16s; 93 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [26, 27] done in 16s; 91 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [28, 29] done in 16s; 89 subsample runs left in all tasks (about 0.2 h at this pace)
+  SST-2 (sentence sentiment): 0 saved, 30 to do
+    subsamples [0, 1] done in 16s; 87 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [2, 3] done in 16s; 85 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [4, 5] done in 16s; 83 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [6, 7] done in 16s; 81 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [8, 9] done in 16s; 79 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [10, 11] done in 16s; 77 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [12, 13] done in 16s; 75 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [14, 15] done in 16s; 73 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [16, 17] done in 16s; 71 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [18, 19] done in 16s; 69 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [20, 21] done in 16s; 67 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [22, 23] done in 17s; 65 subsample runs left in all tasks (about 0.2 h at this pace)
+    subsamples [24, 25] done in 16s; 63 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [26, 27] done in 16s; 61 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [28, 29] done in 16s; 59 subsample runs left in all tasks (about 0.1 h at this pace)
+  Enron-Spam (Enron office email vs spam): 0 saved, 30 to do
+    subsamples [0, 1] done in 17s; 57 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [2, 3] done in 17s; 55 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [4, 5] done in 16s; 53 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [6, 7] done in 16s; 51 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [8, 9] done in 16s; 49 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [10, 11] done in 16s; 47 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [12, 13] done in 16s; 45 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [14, 15] done in 16s; 43 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [16, 17] done in 16s; 41 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [18, 19] done in 17s; 39 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [20, 21] done in 16s; 37 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [22, 23] done in 16s; 35 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [24, 25] done in 17s; 33 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [26, 27] done in 17s; 31 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [28, 29] done in 16s; 29 subsample runs left in all tasks (about 0.1 h at this pace)
+  LIAR (statement truthfulness): 1 saved, 29 to do
+    subsamples [1, 2] done in 16s; 27 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [3, 4] done in 15s; 25 subsample runs left in all tasks (about 0.1 h at this pace)
+    subsamples [5, 6] done in 16s; 23 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [7, 8] done in 16s; 21 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [9, 10] done in 18s; 19 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [11, 12] done in 16s; 17 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [13, 14] done in 16s; 15 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [15, 16] done in 16s; 13 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [17, 18] done in 15s; 11 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [19, 20] done in 15s; 9 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [21, 22] done in 15s; 7 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [23, 24] done in 15s; 5 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [25, 26] done in 16s; 3 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [27, 28] done in 16s; 1 subsample runs left in all tasks (about 0.0 h at this pace)
+    subsamples [29] done in 16s; 0 subsample runs left in all tasks (about 0.0 h at this pace)
+
+==============================================================================
+5. Measures per task (k=6, variant pca_angle): full split value, subsample mean [2.5th, 97.5th percentile]
+==============================================================================
+  AG News (Business vs Sci/Tech)
+    predictor  gap_abs            +0.0212   Step 3 outer folds [+0.0158, +0.0258]  (min, max of 5)
+    predictor  L3                 +0.1097   subsamples +0.1050 [+0.0948, +0.1141]  (n=30)
+    predictor  N4                 +0.1082   subsamples +0.1166 [+0.1060, +0.1277]  (n=30)
+    control    L2                 +0.1313   subsamples +0.1310 [+0.1274, +0.1372]  (n=30)
+    control    N3                 +0.1577   subsamples +0.1572 [+0.1514, +0.1629]  (n=30)
+    control    F1                 +0.9082   subsamples +0.9080 [+0.9066, +0.9099]  (n=30)
+    gap detail lin_acc            +0.8678   Step 3 outer folds [+0.8550, +0.8817]  (min, max of 5)
+    gap detail nonlin_acc         +0.8890   Step 3 outer folds [+0.8800, +0.8975]  (min, max of 5)
+    gap detail rel_err_reduction  +0.1602   Step 3 outer folds [+nan, +nan]  (min, max of 5)
+    gap detail gap_fold_sd        +0.0042   Step 3 outer folds [+nan, +nan]  (min, max of 5)
+  SST-2 (sentence sentiment)
+    predictor  gap_abs            -0.0005   Step 3 outer folds [-0.0050, +0.0017]  (min, max of 5)
+    predictor  L3                 +0.0763   subsamples +0.0783 [+0.0716, +0.0845]  (n=30)
+    predictor  N4                 +0.1282   subsamples +0.1327 [+0.1227, +0.1449]  (n=30)
+    control    L2                 +0.1173   subsamples +0.1167 [+0.1138, +0.1195]  (n=30)
+    control    N3                 +0.1732   subsamples +0.1763 [+0.1690, +0.1877]  (n=30)
+    control    F1                 +0.9008   subsamples +0.9009 [+0.9001, +0.9019]  (n=30)
+    gap detail lin_acc            +0.8825   Step 3 outer folds [+0.8708, +0.8917]  (min, max of 5)
+    gap detail nonlin_acc         +0.8820   Step 3 outer folds [+0.8700, +0.8933]  (min, max of 5)
+    gap detail rel_err_reduction  -0.0043   Step 3 outer folds [+nan, +nan]  (min, max of 5)
+    gap detail gap_fold_sd        +0.0027   Step 3 outer folds [+nan, +nan]  (min, max of 5)
+  Enron-Spam (Enron office email vs spam)
+    predictor  gap_abs            +0.0085   Step 3 outer folds [+0.0033, +0.0133]  (min, max of 5)
+    predictor  L3                 +0.0372   subsamples +0.0378 [+0.0310, +0.0436]  (n=30)
+    predictor  N4                 +0.0362   subsamples +0.0393 [+0.0298, +0.0461]  (n=30)
+    control    L2                 +0.0518   subsamples +0.0540 [+0.0484, +0.0614]  (n=30)
+    control    N3                 +0.0580   subsamples +0.0611 [+0.0557, +0.0668]  (n=30)
+    control    F1                 +0.8770   subsamples +0.8781 [+0.8757, +0.8822]  (n=30)
+    gap detail lin_acc            +0.9468   Step 3 outer folds [+0.9383, +0.9542]  (min, max of 5)
+    gap detail nonlin_acc         +0.9553   Step 3 outer folds [+0.9417, +0.9625]  (min, max of 5)
+    gap detail rel_err_reduction  +0.1599   Step 3 outer folds [+nan, +nan]  (min, max of 5)
+    gap detail gap_fold_sd        +0.0040   Step 3 outer folds [+nan, +nan]  (min, max of 5)
+  LIAR (statement truthfulness)   << below the headroom gate (RBF-SVM 0.5997 < 0.6)
+    predictor  gap_abs            +0.0115   Step 3 outer folds [+0.0058, +0.0183]  (min, max of 5)
+    predictor  L3                 +0.3950   subsamples +0.3936 [+0.3821, +0.4076]  (n=30)
+    predictor  N4                 +0.4170   subsamples +0.4218 [+0.4059, +0.4366]  (n=30)
+    control    L2                 +0.4112   subsamples +0.4126 [+0.4067, +0.4188]  (n=30)
+    control    N3                 +0.4575   subsamples +0.4610 [+0.4510, +0.4760]  (n=30)
+    control    F1                 +0.9928   subsamples +0.9928 [+0.9918, +0.9934]  (n=30)
+    gap detail lin_acc            +0.5882   Step 3 outer folds [+0.5767, +0.6000]  (min, max of 5)
+    gap detail nonlin_acc         +0.5997   Step 3 outer folds [+0.5867, +0.6183]  (min, max of 5)
+    gap detail rel_err_reduction  +0.0279   Step 3 outer folds [+nan, +nan]  (min, max of 5)
+    gap detail gap_fold_sd        +0.0047   Step 3 outer folds [+nan, +nan]  (min, max of 5)
+
+  Higher = more nonlinear for every predictor. A gap near zero can mean 'easy and linear' or
+  'hopeless'; read it next to lin_acc. L3 and N4 both use interpolated points, so the combined
+  score counts interpolation nonlinearity twice (CLAUDE.md 3.7).
+
+  pymfe invariance check, full split, k=6: max |pca - pca_angle| over the predictors and controls
+  (expected ~0), and every pymfe value that differs by more than 1e-6 (T3/T4 may: unscaled PCA):
+    AG News (Business vs Sci/Tech)             1.67e-04   << NOT invariant: tell Claude   differing: ['cls_coef', 'l3.mean']
+    SST-2 (sentence sentiment)                 1.67e-04   << NOT invariant: tell Claude   differing: ['l1.mean', 'l2.mean']
+    Enron-Spam (Enron office email vs spam)    1.67e-04   << NOT invariant: tell Claude   differing: ['l1.mean', 'l2.mean', 'l3.mean']
+    LIAR (statement truthfulness)              9.52e-11   differing: none
+
+  All pymfe complexity measures, full split (columns: ag_business_scitech, sst2, enron_spam, liar):
+    task       ag_business_scitech   sst2  enron_spam   liar
+    measure                                                 
+    c1                      1.0000 1.0000      1.0000 1.0000
+    c2                      0.0000 0.0000      0.0000 0.0000
+    cls_coef                0.4389 0.4804      0.3760 0.5356
+    density                 0.8638 0.8714      0.8492 0.9019
+    f1.mean                 0.9082 0.9008      0.8770 0.9928
+    f1.sd                   0.1514 0.2085      0.2188 0.0087
+    f1v.mean                0.1692 0.1453      0.0816 0.8461
+    f1v.sd                     NaN    NaN         NaN    NaN
+    f2.mean                 0.3511 0.3899      0.1950 0.7198
+    f2.sd                      NaN    NaN         NaN    NaN
+    f3.mean                 0.9385 0.8927      0.8263 0.9992
+    f3.sd                      NaN    NaN         NaN    NaN
+    f4.mean                 0.9022 0.8875      0.7105 0.9967
+    f4.sd                      NaN    NaN         NaN    NaN
+    hubs.mean               0.7689 0.7822      0.7674 0.7995
+    hubs.sd                 0.2568 0.2368      0.2550 0.2264
+    l1.mean                 0.1015 0.0831      0.0429 0.1864
+    l1.sd                      NaN    NaN         NaN    NaN
+    l2.mean                 0.1313 0.1173      0.0518 0.4112
+    l2.sd                      NaN    NaN         NaN    NaN
+    l3.mean                 0.1097 0.0763      0.0372 0.3950
+    l3.sd                      NaN    NaN         NaN    NaN
+    lsc                     0.9957 0.9976      0.9811 0.9996
+    n1                      0.2370 0.2640      0.0910 0.6527
+    n2.mean                 0.3882 0.4139      0.2950 0.4934
+    n2.sd                   0.1139 0.0929      0.1277 0.0789
+    n3.mean                 0.1577 0.1732      0.0580 0.4575
+    n3.sd                   0.3645 0.3784      0.2338 0.4982
+    n4.mean                 0.1082 0.1282      0.0362 0.4170
+    n4.sd                   0.3106 0.3343      0.1867 0.4931
+    t1                      0.4150 0.4815      0.1852 0.9182
+    t2                      0.0010 0.0010      0.0010 0.0010
+    t3                      0.0010 0.0010      0.0010 0.0010
+    t4                      1.0000 1.0000      1.0000 1.0000
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/results/tables/04_measures_train3000_k6.csv
+
+==============================================================================
+6. Predicted ordering, ALL TASKS (main ordering): k=6, pca_angle, full training split
+==============================================================================
+                                             gap_abs  rank_gap_abs     L3  rank_L3     N4  rank_N4  combined_score
+    Enron-Spam (Enron office email vs spam)   0.0085        2.0000 0.0372   1.0000 0.0362   1.0000          1.3333
+    SST-2 (sentence sentiment)               -0.0005        1.0000 0.0763   2.0000 0.1282   3.0000          2.0000
+    AG News (Business vs Sci/Tech)            0.0212        4.0000 0.1097   3.0000 0.1082   2.0000          3.0000
+    LIAR (statement truthfulness)             0.0115        3.0000 0.3950   4.0000 0.4170   4.0000          3.6667
+
+  ordering (least -> most nonlinear):  Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)  <  LIAR (statement truthfulness)
+  subsample stability (L3, N4 per subsample; gap held at its full-split value): identical ordering in 30/30 subsamples; Kendall tau to the main ordering: median +1.00, min +1.00
+  robustness, variant pca: Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)  <  LIAR (statement truthfulness)   (Kendall tau +1.00)
+  stability, k=8: Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)  <  LIAR (statement truthfulness)   (Kendall tau +1.00)
+
+==============================================================================
+6. Predicted ordering, TASKS THAT PASS THE HEADROOM GATE: k=6, pca_angle, full training split
+==============================================================================
+                                             gap_abs  rank_gap_abs     L3  rank_L3     N4  rank_N4  combined_score
+    Enron-Spam (Enron office email vs spam)   0.0085        2.0000 0.0372   1.0000 0.0362   1.0000          1.3333
+    SST-2 (sentence sentiment)               -0.0005        1.0000 0.0763   2.0000 0.1282   3.0000          2.0000
+    AG News (Business vs Sci/Tech)            0.0212        3.0000 0.1097   3.0000 0.1082   2.0000          2.6667
+
+  ordering (least -> most nonlinear):  Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)
+  subsample stability (L3, N4 per subsample; gap held at its full-split value): identical ordering in 30/30 subsamples; Kendall tau to the main ordering: median +1.00, min +1.00
+  robustness, variant pca: Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)   (Kendall tau +1.00)
+  stability, k=8: Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)   (Kendall tau +1.00)
+
+==============================================================================
+Next
+==============================================================================
+  This ordering is a DRAFT: nothing is locked yet. After Checkpoint 2, run
+  scripts/04b_lock_prediction.py, which writes the locked file and prints the git commands.

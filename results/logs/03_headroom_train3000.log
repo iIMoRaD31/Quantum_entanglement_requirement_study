@@ -1,0 +1,270 @@
+
+==============================================================================
+Settings
+==============================================================================
+  train split: 3000 per class (config); the val/test sizes are only used to check availability; no val/test row is loaded
+  candidate k: [6, 8, 10]; feature variants: ['pca_angle', 'pca'] (primary, pre-registered: pca_angle)
+  nested CV: 5 outer x 5 inner folds, seed 0, n_jobs -1
+  grids: LR C [0.001, 0.01, 0.1, 1, 10]; SVM C [0.01, 0.1, 1, 10, 100], gamma [0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1]
+  gate: RBF-SVM mean CV accuracy >= 0.6
+  results: /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/results/tables/03_headroom_train3000.csv
+
+==============================================================================
+Task: ag_business_scitech = AG News (Business vs Sci/Tech)
+==============================================================================
+  train split X (6000, 768), class counts [3000, 3000]
+  k= 6  variance retained by PCA(6) on the standardized train split: 13.8%
+    [pca_angle] Logistic regression  CV acc 0.868 +/- 0.011  (folds 0.873, 0.855, 0.882, 0.859, 0.871)  24s
+                at grid edge: C min 0/5 max 1/5
+    [pca_angle] RBF-SVM              CV acc 0.889 +/- 0.007  (folds 0.892, 0.880, 0.897, 0.885, 0.890)  197s
+                at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 5/5
+    [pca      ] Logistic regression  CV acc 0.868 +/- 0.011  (folds 0.872, 0.854, 0.882, 0.859, 0.872)  20s
+                at grid edge: C min 2/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.888 +/- 0.006  (folds 0.889, 0.882, 0.896, 0.883, 0.891)  248s
+                at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 0/5
+  k= 8  variance retained by PCA(8) on the standardized train split: 16.8%
+    [pca_angle] Logistic regression  CV acc 0.873 +/- 0.008  (folds 0.879, 0.863, 0.877, 0.867, 0.880)  20s
+                at grid edge: C min 0/5 max 2/5
+    [pca_angle] RBF-SVM              CV acc 0.892 +/- 0.006  (folds 0.892, 0.886, 0.891, 0.890, 0.901)  213s
+                at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 3/5
+    [pca      ] Logistic regression  CV acc 0.873 +/- 0.008  (folds 0.879, 0.863, 0.877, 0.867, 0.880)  21s
+                at grid edge: C min 2/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.889 +/- 0.003  (folds 0.892, 0.887, 0.891, 0.883, 0.891)  263s
+                at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 0/5
+  k=10  variance retained by PCA(10) on the standardized train split: 19.4%
+    [pca_angle] Logistic regression  CV acc 0.872 +/- 0.012  (folds 0.874, 0.858, 0.887, 0.863, 0.880)  20s
+                at grid edge: C min 0/5 max 3/5
+    [pca_angle] RBF-SVM              CV acc 0.896 +/- 0.004  (folds 0.902, 0.893, 0.898, 0.892, 0.893)  220s
+                at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 4/5
+    [pca      ] Logistic regression  CV acc 0.872 +/- 0.011  (folds 0.873, 0.858, 0.884, 0.863, 0.881)  20s
+                at grid edge: C min 1/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.898 +/- 0.004  (folds 0.901, 0.893, 0.901, 0.894, 0.900)  276s
+                at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 0/5
+
+==============================================================================
+Task: sst2 = SST-2 (sentence sentiment)
+==============================================================================
+  train split X (6000, 768), class counts [3000, 3000]
+  k= 6  variance retained by PCA(6) on the standardized train split: 18.1%
+    [pca_angle] Logistic regression  CV acc 0.882 +/- 0.009  (folds 0.882, 0.871, 0.878, 0.892, 0.890)  21s
+                at grid edge: C min 0/5 max 1/5
+    [pca_angle] RBF-SVM              CV acc 0.882 +/- 0.010  (folds 0.877, 0.870, 0.880, 0.893, 0.890)  197s
+                at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 0/5
+    [pca      ] Logistic regression  CV acc 0.882 +/- 0.009  (folds 0.881, 0.871, 0.879, 0.892, 0.890)  21s
+                at grid edge: C min 0/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.882 +/- 0.011  (folds 0.877, 0.869, 0.877, 0.893, 0.893)  255s
+                at grid edge: C min 0/5 max 0/5; gamma min 1/5 max 0/5
+  k= 8  variance retained by PCA(8) on the standardized train split: 21.4%
+    [pca_angle] Logistic regression  CV acc 0.882 +/- 0.013  (folds 0.882, 0.863, 0.877, 0.893, 0.897)  21s
+                at grid edge: C min 0/5 max 1/5
+    [pca_angle] RBF-SVM              CV acc 0.884 +/- 0.012  (folds 0.879, 0.870, 0.877, 0.899, 0.892)  209s
+                at grid edge: C min 1/5 max 1/5; gamma min 0/5 max 0/5
+    [pca      ] Logistic regression  CV acc 0.883 +/- 0.012  (folds 0.882, 0.868, 0.875, 0.892, 0.897)  21s
+                at grid edge: C min 1/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.885 +/- 0.016  (folds 0.878, 0.867, 0.877, 0.897, 0.904)  273s
+                at grid edge: C min 0/5 max 0/5; gamma min 1/5 max 0/5
+  k=10  variance retained by PCA(10) on the standardized train split: 24.3%
+    [pca_angle] Logistic regression  CV acc 0.887 +/- 0.012  (folds 0.888, 0.871, 0.879, 0.899, 0.895)  23s
+                at grid edge: C min 0/5 max 2/5
+    [pca_angle] RBF-SVM              CV acc 0.887 +/- 0.010  (folds 0.887, 0.872, 0.883, 0.896, 0.897)  222s
+                at grid edge: C min 0/5 max 3/5; gamma min 0/5 max 0/5
+    [pca      ] Logistic regression  CV acc 0.886 +/- 0.012  (folds 0.888, 0.869, 0.879, 0.899, 0.895)  21s
+                at grid edge: C min 3/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.889 +/- 0.015  (folds 0.883, 0.873, 0.879, 0.903, 0.906)  286s
+                at grid edge: C min 0/5 max 0/5; gamma min 1/5 max 0/5
+
+==============================================================================
+Task: enron_spam = Enron-Spam (Enron office email vs spam)
+==============================================================================
+  train split X (6000, 768), class counts [3000, 3000]
+  k= 6  variance retained by PCA(6) on the standardized train split: 20.8%
+    [pca_angle] Logistic regression  CV acc 0.947 +/- 0.006  (folds 0.954, 0.938, 0.945, 0.952, 0.945)  20s
+                at grid edge: C min 0/5 max 0/5
+    [pca_angle] RBF-SVM              CV acc 0.955 +/- 0.008  (folds 0.960, 0.942, 0.954, 0.963, 0.958)  143s
+                at grid edge: C min 0/5 max 2/5; gamma min 0/5 max 3/5
+    [pca      ] Logistic regression  CV acc 0.948 +/- 0.006  (folds 0.956, 0.938, 0.947, 0.951, 0.948)  21s
+                at grid edge: C min 5/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.959 +/- 0.008  (folds 0.964, 0.944, 0.963, 0.961, 0.963)  215s
+                at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 0/5
+  k= 8  variance retained by PCA(8) on the standardized train split: 24.8%
+    [pca_angle] Logistic regression  CV acc 0.948 +/- 0.007  (folds 0.953, 0.938, 0.948, 0.947, 0.956)  22s
+                at grid edge: C min 0/5 max 1/5
+    [pca_angle] RBF-SVM              CV acc 0.962 +/- 0.007  (folds 0.968, 0.951, 0.958, 0.968, 0.965)  149s
+                at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 3/5
+    [pca      ] Logistic regression  CV acc 0.948 +/- 0.006  (folds 0.953, 0.938, 0.948, 0.948, 0.953)  21s
+                at grid edge: C min 1/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.966 +/- 0.007  (folds 0.972, 0.954, 0.969, 0.968, 0.968)  225s
+                at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 0/5
+  k=10  variance retained by PCA(10) on the standardized train split: 28.0%
+    [pca_angle] Logistic regression  CV acc 0.955 +/- 0.007  (folds 0.958, 0.946, 0.956, 0.950, 0.963)  22s
+                at grid edge: C min 0/5 max 1/5
+    [pca_angle] RBF-SVM              CV acc 0.966 +/- 0.004  (folds 0.967, 0.963, 0.965, 0.966, 0.973)  156s
+                at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 2/5
+    [pca      ] Logistic regression  CV acc 0.954 +/- 0.007  (folds 0.959, 0.945, 0.955, 0.950, 0.963)  20s
+                at grid edge: C min 0/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.969 +/- 0.002  (folds 0.971, 0.967, 0.966, 0.968, 0.971)  242s
+                at grid edge: C min 0/5 max 1/5; gamma min 1/5 max 0/5
+
+==============================================================================
+Task: liar = LIAR (statement truthfulness)
+==============================================================================
+  train split X (6000, 768), class counts [3000, 3000]
+  k= 6  variance retained by PCA(6) on the standardized train split: 16.8%
+    [pca_angle] Logistic regression  CV acc 0.588 +/- 0.010  (folds 0.578, 0.594, 0.600, 0.577, 0.593)  20s
+                at grid edge: C min 5/5 max 0/5
+    [pca_angle] RBF-SVM              CV acc 0.600 +/- 0.012  (folds 0.591, 0.604, 0.618, 0.587, 0.598)  352s
+                at grid edge: C min 0/5 max 3/5; gamma min 0/5 max 0/5
+    [pca      ] Logistic regression  CV acc 0.590 +/- 0.011  (folds 0.577, 0.594, 0.602, 0.581, 0.596)  20s
+                at grid edge: C min 3/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.596 +/- 0.012  (folds 0.588, 0.595, 0.614, 0.583, 0.602)  389s
+                at grid edge: C min 0/5 max 2/5; gamma min 5/5 max 0/5
+  k= 8  variance retained by PCA(8) on the standardized train split: 20.3%
+    [pca_angle] Logistic regression  CV acc 0.586 +/- 0.008  (folds 0.575, 0.593, 0.595, 0.581, 0.587)  20s
+                at grid edge: C min 2/5 max 1/5
+    [pca_angle] RBF-SVM              CV acc 0.595 +/- 0.016  (folds 0.591, 0.594, 0.608, 0.572, 0.613)  381s
+                at grid edge: C min 0/5 max 2/5; gamma min 0/5 max 1/5
+    [pca      ] Logistic regression  CV acc 0.586 +/- 0.010  (folds 0.575, 0.587, 0.602, 0.581, 0.588)  21s
+                at grid edge: C min 2/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.599 +/- 0.021  (folds 0.584, 0.598, 0.627, 0.576, 0.612)  397s
+                at grid edge: C min 0/5 max 0/5; gamma min 3/5 max 0/5
+  k=10  variance retained by PCA(10) on the standardized train split: 23.6%
+    [pca_angle] Logistic regression  CV acc 0.593 +/- 0.010  (folds 0.588, 0.602, 0.603, 0.579, 0.594)  21s
+                at grid edge: C min 0/5 max 0/5
+    [pca_angle] RBF-SVM              CV acc 0.600 +/- 0.011  (folds 0.589, 0.603, 0.613, 0.587, 0.607)  392s
+                at grid edge: C min 0/5 max 2/5; gamma min 0/5 max 0/5
+    [pca      ] Logistic regression  CV acc 0.593 +/- 0.009  (folds 0.590, 0.597, 0.603, 0.579, 0.595)  20s
+                at grid edge: C min 3/5 max 0/5
+    [pca      ] RBF-SVM              CV acc 0.598 +/- 0.013  (folds 0.590, 0.603, 0.616, 0.583, 0.598)  403s
+                at grid edge: C min 0/5 max 1/5; gamma min 4/5 max 0/5
+
+==============================================================================
+Features 'pca_angle' (PRIMARY, pre-registered): mean CV accuracy +/- SD over outer folds, train split only
+==============================================================================
+  AG News (Business vs Sci/Tech)  [OK]
+    k= 6  RBF-SVM 0.889 +/- 0.007   LR 0.868 +/- 0.011   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 5/5
+           Logistic regression  at grid edge: C min 0/5 max 1/5
+    k= 8  RBF-SVM 0.892 +/- 0.006   LR 0.873 +/- 0.008   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 3/5
+           Logistic regression  at grid edge: C min 0/5 max 2/5
+    k=10  RBF-SVM 0.896 +/- 0.004   LR 0.872 +/- 0.012   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 4/5
+           Logistic regression  at grid edge: C min 0/5 max 3/5
+  SST-2 (sentence sentiment)  [OK]
+    k= 6  RBF-SVM 0.882 +/- 0.010   LR 0.882 +/- 0.009   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 0/5 max 1/5
+    k= 8  RBF-SVM 0.884 +/- 0.012   LR 0.882 +/- 0.013   gate: pass
+           RBF-SVM              at grid edge: C min 1/5 max 1/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 0/5 max 1/5
+    k=10  RBF-SVM 0.887 +/- 0.010   LR 0.887 +/- 0.012   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 3/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 0/5 max 2/5
+  Enron-Spam (Enron office email vs spam)  [OK]
+    k= 6  RBF-SVM 0.955 +/- 0.008   LR 0.947 +/- 0.006   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 2/5; gamma min 0/5 max 3/5
+           Logistic regression  at grid edge: C min 0/5 max 0/5
+    k= 8  RBF-SVM 0.962 +/- 0.007   LR 0.948 +/- 0.007   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 3/5
+           Logistic regression  at grid edge: C min 0/5 max 1/5
+    k=10  RBF-SVM 0.966 +/- 0.004   LR 0.955 +/- 0.007   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 2/5
+           Logistic regression  at grid edge: C min 0/5 max 1/5
+  LIAR (statement truthfulness)  [OK]
+    k= 6  RBF-SVM 0.600 +/- 0.012   LR 0.588 +/- 0.010   gate: FAIL
+           RBF-SVM              at grid edge: C min 0/5 max 3/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 5/5 max 0/5
+    k= 8  RBF-SVM 0.595 +/- 0.016   LR 0.586 +/- 0.008   gate: FAIL
+           RBF-SVM              at grid edge: C min 0/5 max 2/5; gamma min 0/5 max 1/5
+           Logistic regression  at grid edge: C min 2/5 max 1/5
+    k=10  RBF-SVM 0.600 +/- 0.011   LR 0.593 +/- 0.010   gate: FAIL
+           RBF-SVM              at grid edge: C min 0/5 max 2/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 0/5 max 0/5
+
+  grid-edge summary (folds at the grid edge, summed over k), features 'pca_angle':
+    AG News (Business vs Sci/Tech)                Logistic regression  C min 0/15 max 6/15
+    AG News (Business vs Sci/Tech)                RBF-SVM              C min 0/15 max 2/15; gamma min 0/15 max 12/15
+    SST-2 (sentence sentiment)                    Logistic regression  C min 0/15 max 4/15
+    SST-2 (sentence sentiment)                    RBF-SVM              C min 1/15 max 5/15; gamma min 0/15 max 0/15
+    Enron-Spam (Enron office email vs spam)       Logistic regression  C min 0/15 max 2/15
+    Enron-Spam (Enron office email vs spam)       RBF-SVM              C min 0/15 max 2/15; gamma min 0/15 max 8/15
+    LIAR (statement truthfulness)                 Logistic regression  C min 7/15 max 1/15
+    LIAR (statement truthfulness)                 RBF-SVM              C min 0/15 max 7/15; gamma min 0/15 max 1/15
+
+  gate (RBF-SVM >= 0.6), features 'pca_angle' (PRIMARY, pre-registered):
+    AG News (Business vs Sci/Tech)                k=6: 0.889 pass  k=8: 0.892 pass  k=10: 0.896 pass
+    SST-2 (sentence sentiment)                    k=6: 0.882 pass  k=8: 0.884 pass  k=10: 0.887 pass
+    Enron-Spam (Enron office email vs spam)       k=6: 0.955 pass  k=8: 0.962 pass  k=10: 0.966 pass
+    LIAR (statement truthfulness)                 k=6: 0.600 FAIL  k=8: 0.595 FAIL  k=10: 0.600 FAIL
+
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/reports/figures/03_headroom_train3000_pca_angle.png
+
+==============================================================================
+Features 'pca' (robustness check): mean CV accuracy +/- SD over outer folds, train split only
+==============================================================================
+  AG News (Business vs Sci/Tech)  [OK]
+    k= 6  RBF-SVM 0.888 +/- 0.006   LR 0.868 +/- 0.011   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 2/5 max 0/5
+    k= 8  RBF-SVM 0.889 +/- 0.003   LR 0.873 +/- 0.008   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 1/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 2/5 max 0/5
+    k=10  RBF-SVM 0.898 +/- 0.004   LR 0.872 +/- 0.011   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 1/5 max 0/5
+  SST-2 (sentence sentiment)  [OK]
+    k= 6  RBF-SVM 0.882 +/- 0.011   LR 0.882 +/- 0.009   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 1/5 max 0/5
+           Logistic regression  at grid edge: C min 0/5 max 0/5
+    k= 8  RBF-SVM 0.885 +/- 0.016   LR 0.883 +/- 0.012   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 1/5 max 0/5
+           Logistic regression  at grid edge: C min 1/5 max 0/5
+    k=10  RBF-SVM 0.889 +/- 0.015   LR 0.886 +/- 0.012   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 1/5 max 0/5
+           Logistic regression  at grid edge: C min 3/5 max 0/5
+  Enron-Spam (Enron office email vs spam)  [OK]
+    k= 6  RBF-SVM 0.959 +/- 0.008   LR 0.948 +/- 0.006   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 5/5 max 0/5
+    k= 8  RBF-SVM 0.966 +/- 0.007   LR 0.948 +/- 0.006   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 0/5 max 0/5
+           Logistic regression  at grid edge: C min 1/5 max 0/5
+    k=10  RBF-SVM 0.969 +/- 0.002   LR 0.954 +/- 0.007   gate: pass
+           RBF-SVM              at grid edge: C min 0/5 max 1/5; gamma min 1/5 max 0/5
+           Logistic regression  at grid edge: C min 0/5 max 0/5
+  LIAR (statement truthfulness)  [OK]
+    k= 6  RBF-SVM 0.596 +/- 0.012   LR 0.590 +/- 0.011   gate: FAIL
+           RBF-SVM              at grid edge: C min 0/5 max 2/5; gamma min 5/5 max 0/5
+           Logistic regression  at grid edge: C min 3/5 max 0/5
+    k= 8  RBF-SVM 0.599 +/- 0.021   LR 0.586 +/- 0.010   gate: FAIL
+           RBF-SVM              at grid edge: C min 0/5 max 0/5; gamma min 3/5 max 0/5
+           Logistic regression  at grid edge: C min 2/5 max 0/5
+    k=10  RBF-SVM 0.598 +/- 0.013   LR 0.593 +/- 0.009   gate: FAIL
+           RBF-SVM              at grid edge: C min 0/5 max 1/5; gamma min 4/5 max 0/5
+           Logistic regression  at grid edge: C min 3/5 max 0/5
+
+  grid-edge summary (folds at the grid edge, summed over k), features 'pca':
+    AG News (Business vs Sci/Tech)                Logistic regression  C min 5/15 max 0/15
+    AG News (Business vs Sci/Tech)                RBF-SVM              C min 0/15 max 2/15; gamma min 0/15 max 0/15
+    SST-2 (sentence sentiment)                    Logistic regression  C min 4/15 max 0/15
+    SST-2 (sentence sentiment)                    RBF-SVM              C min 0/15 max 0/15; gamma min 3/15 max 0/15
+    Enron-Spam (Enron office email vs spam)       Logistic regression  C min 6/15 max 0/15
+    Enron-Spam (Enron office email vs spam)       RBF-SVM              C min 0/15 max 1/15; gamma min 1/15 max 0/15
+    LIAR (statement truthfulness)                 Logistic regression  C min 8/15 max 0/15
+    LIAR (statement truthfulness)                 RBF-SVM              C min 0/15 max 3/15; gamma min 12/15 max 0/15
+
+  gate (RBF-SVM >= 0.6), features 'pca' (robustness check):
+    AG News (Business vs Sci/Tech)                k=6: 0.888 pass  k=8: 0.889 pass  k=10: 0.898 pass
+    SST-2 (sentence sentiment)                    k=6: 0.882 pass  k=8: 0.885 pass  k=10: 0.889 pass
+    Enron-Spam (Enron office email vs spam)       k=6: 0.959 pass  k=8: 0.966 pass  k=10: 0.969 pass
+    LIAR (statement truthfulness)                 k=6: 0.596 FAIL  k=8: 0.599 FAIL  k=10: 0.598 FAIL
+
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/reports/figures/03_headroom_train3000_pca.png
+
+==============================================================================
+Decision rules
+==============================================================================
+  The pre-registered rules in CLAUDE.md (Step 3) apply to the PRIMARY variant 'pca_angle'.
+  They are applied by the user; this script decides nothing.
+
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/results/tables/03_headroom_train3000.csv

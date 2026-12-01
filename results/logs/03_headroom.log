@@ -1,0 +1,156 @@
+
+==============================================================================
+Settings
+==============================================================================
+  train split: 1000 per class (config); val/test sizes are only used to check availability
+  candidate k: [4, 6, 8, 10, 12]; nested CV: 5 outer x 5 inner folds, seed 0, n_jobs -1
+  grids: LR C [0.01, 0.1, 1, 10]; SVM C [0.1, 1, 10, 100], gamma [0.01, 0.03, 0.1, 0.3, 1]
+  gate: RBF-SVM mean CV accuracy >= 0.6
+  results: /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/results/tables/03_headroom_train1000.csv
+
+==============================================================================
+Task: ag_business_scitech = AG News (Business vs Sci/Tech)
+==============================================================================
+  train split X (2000, 768), class counts [1000, 1000]
+  k= 4  Logistic regression  CV acc 0.883 +/- 0.023  (folds 0.855, 0.897, 0.865, 0.887, 0.910)  15s
+  k= 4  RBF-SVM              CV acc 0.893 +/- 0.028  (folds 0.870, 0.890, 0.868, 0.905, 0.935)  26s
+        note: C at grid minimum 0.1 in 3/5 folds
+        variance retained by PCA(4) on the standardized train split: 10.7%
+  k= 6  Logistic regression  CV acc 0.882 +/- 0.024  (folds 0.858, 0.895, 0.858, 0.887, 0.912)  13s
+        note: C at grid minimum 0.01 in 3/5 folds
+  k= 6  RBF-SVM              CV acc 0.897 +/- 0.027  (folds 0.882, 0.902, 0.863, 0.902, 0.935)  28s
+        variance retained by PCA(6) on the standardized train split: 14.2%
+  k= 8  Logistic regression  CV acc 0.884 +/- 0.027  (folds 0.848, 0.887, 0.873, 0.890, 0.922)  14s
+        note: C at grid minimum 0.01 in 4/5 folds
+  k= 8  RBF-SVM              CV acc 0.900 +/- 0.026  (folds 0.882, 0.902, 0.868, 0.922, 0.927)  30s
+        variance retained by PCA(8) on the standardized train split: 17.3%
+  k=10  Logistic regression  CV acc 0.879 +/- 0.026  (folds 0.843, 0.887, 0.870, 0.882, 0.912)  13s
+  k=10  RBF-SVM              CV acc 0.908 +/- 0.022  (folds 0.900, 0.910, 0.877, 0.915, 0.938)  31s
+        variance retained by PCA(10) on the standardized train split: 19.9%
+  k=12  Logistic regression  CV acc 0.879 +/- 0.026  (folds 0.850, 0.877, 0.863, 0.887, 0.917)  13s
+        note: C at grid minimum 0.01 in 4/5 folds
+  k=12  RBF-SVM              CV acc 0.898 +/- 0.025  (folds 0.887, 0.912, 0.860, 0.905, 0.925)  32s
+        variance retained by PCA(12) on the standardized train split: 22.4%
+
+==============================================================================
+Task: sst2 = SST-2 (sentence sentiment)
+==============================================================================
+  train split X (2000, 768), class counts [1000, 1000]
+  k= 4  Logistic regression  CV acc 0.881 +/- 0.023  (folds 0.850, 0.902, 0.880, 0.868, 0.905)  13s
+  k= 4  RBF-SVM              CV acc 0.879 +/- 0.020  (folds 0.855, 0.897, 0.873, 0.868, 0.900)  28s
+        note: C at grid minimum 0.1 in 4/5 folds; gamma at grid minimum 0.01 in 3/5 folds
+        variance retained by PCA(4) on the standardized train split: 14.3%
+  k= 6  Logistic regression  CV acc 0.887 +/- 0.022  (folds 0.858, 0.905, 0.873, 0.890, 0.910)  13s
+  k= 6  RBF-SVM              CV acc 0.888 +/- 0.023  (folds 0.860, 0.917, 0.875, 0.887, 0.902)  29s
+        note: C at grid minimum 0.1 in 4/5 folds; gamma at grid minimum 0.01 in 5/5 folds
+        variance retained by PCA(6) on the standardized train split: 18.3%
+  k= 8  Logistic regression  CV acc 0.882 +/- 0.020  (folds 0.853, 0.902, 0.870, 0.887, 0.895)  13s
+        note: C at grid minimum 0.01 in 5/5 folds
+  k= 8  RBF-SVM              CV acc 0.887 +/- 0.018  (folds 0.865, 0.910, 0.877, 0.885, 0.900)  31s
+        note: C at grid minimum 0.1 in 5/5 folds; gamma at grid minimum 0.01 in 5/5 folds
+        variance retained by PCA(8) on the standardized train split: 21.7%
+  k=10  Logistic regression  CV acc 0.883 +/- 0.019  (folds 0.853, 0.902, 0.880, 0.890, 0.892)  13s
+  k=10  RBF-SVM              CV acc 0.884 +/- 0.015  (folds 0.860, 0.897, 0.885, 0.882, 0.897)  31s
+        note: C at grid minimum 0.1 in 3/5 folds; gamma at grid minimum 0.01 in 5/5 folds
+        variance retained by PCA(10) on the standardized train split: 24.7%
+  k=12  Logistic regression  CV acc 0.885 +/- 0.019  (folds 0.855, 0.907, 0.887, 0.885, 0.887)  13s
+        note: C at grid minimum 0.01 in 5/5 folds
+  k=12  RBF-SVM              CV acc 0.882 +/- 0.015  (folds 0.860, 0.897, 0.887, 0.873, 0.892)  33s
+        note: gamma at grid minimum 0.01 in 5/5 folds
+        variance retained by PCA(12) on the standardized train split: 27.4%
+
+==============================================================================
+Task: enron_spam = Enron-Spam (Enron office email vs spam)
+==============================================================================
+  train split X (2000, 768), class counts [1000, 1000]
+  k= 4  Logistic regression  CV acc 0.903 +/- 0.013  (folds 0.912, 0.900, 0.915, 0.882, 0.905)  13s
+  k= 4  RBF-SVM              CV acc 0.909 +/- 0.019  (folds 0.930, 0.880, 0.922, 0.907, 0.907)  28s
+        variance retained by PCA(4) on the standardized train split: 16.0%
+  k= 6  Logistic regression  CV acc 0.934 +/- 0.007  (folds 0.943, 0.922, 0.932, 0.935, 0.935)  13s
+  k= 6  RBF-SVM              CV acc 0.943 +/- 0.005  (folds 0.943, 0.940, 0.940, 0.943, 0.953)  28s
+        note: gamma at grid minimum 0.01 in 3/5 folds
+        variance retained by PCA(6) on the standardized train split: 21.2%
+  k= 8  Logistic regression  CV acc 0.950 +/- 0.002  (folds 0.953, 0.950, 0.948, 0.950, 0.950)  13s
+  k= 8  RBF-SVM              CV acc 0.952 +/- 0.010  (folds 0.955, 0.948, 0.948, 0.943, 0.968)  29s
+        note: gamma at grid minimum 0.01 in 4/5 folds
+        variance retained by PCA(8) on the standardized train split: 25.2%
+  k=10  Logistic regression  CV acc 0.951 +/- 0.005  (folds 0.948, 0.955, 0.948, 0.958, 0.948)  13s
+        note: C at grid minimum 0.01 in 3/5 folds
+  k=10  RBF-SVM              CV acc 0.959 +/- 0.009  (folds 0.955, 0.955, 0.953, 0.960, 0.975)  30s
+        note: gamma at grid minimum 0.01 in 4/5 folds
+        variance retained by PCA(10) on the standardized train split: 28.5%
+  k=12  Logistic regression  CV acc 0.950 +/- 0.005  (folds 0.945, 0.955, 0.945, 0.955, 0.950)  13s
+        note: C at grid minimum 0.01 in 5/5 folds
+  k=12  RBF-SVM              CV acc 0.958 +/- 0.005  (folds 0.960, 0.958, 0.950, 0.958, 0.965)  32s
+        note: gamma at grid minimum 0.01 in 4/5 folds
+        variance retained by PCA(12) on the standardized train split: 31.3%
+
+==============================================================================
+Task: liar = LIAR (statement truthfulness)
+==============================================================================
+  train split X (2000, 768), class counts [1000, 1000]
+  k= 4  Logistic regression  CV acc 0.581 +/- 0.040  (folds 0.537, 0.588, 0.642, 0.580, 0.557)  13s
+        note: C at grid minimum 0.01 in 5/5 folds
+  k= 4  RBF-SVM              CV acc 0.582 +/- 0.026  (folds 0.555, 0.595, 0.620, 0.575, 0.565)  35s
+        note: C at grid minimum 0.1 in 5/5 folds; gamma at grid minimum 0.01 in 4/5 folds
+        variance retained by PCA(4) on the standardized train split: 12.7%
+  k= 6  Logistic regression  CV acc 0.578 +/- 0.025  (folds 0.562, 0.570, 0.623, 0.573, 0.565)  13s
+        note: C at grid minimum 0.01 in 4/5 folds
+  k= 6  RBF-SVM              CV acc 0.587 +/- 0.014  (folds 0.575, 0.580, 0.610, 0.588, 0.583)  36s
+        note: C at grid minimum 0.1 in 3/5 folds; gamma at grid minimum 0.01 in 5/5 folds
+        variance retained by PCA(6) on the standardized train split: 16.8%
+  k= 8  Logistic regression  CV acc 0.583 +/- 0.016  (folds 0.557, 0.593, 0.600, 0.585, 0.580)  13s
+        note: C at grid minimum 0.01 in 3/5 folds
+  k= 8  RBF-SVM              CV acc 0.589 +/- 0.020  (folds 0.570, 0.603, 0.615, 0.573, 0.583)  35s
+        note: C at grid minimum 0.1 in 5/5 folds; gamma at grid minimum 0.01 in 5/5 folds
+        variance retained by PCA(8) on the standardized train split: 20.5%
+  k=10  Logistic regression  CV acc 0.581 +/- 0.015  (folds 0.580, 0.562, 0.600, 0.593, 0.570)  13s
+        note: C at grid minimum 0.01 in 3/5 folds
+  k=10  RBF-SVM              CV acc 0.590 +/- 0.021  (folds 0.583, 0.573, 0.625, 0.590, 0.580)  34s
+        note: C at grid minimum 0.1 in 4/5 folds; gamma at grid minimum 0.01 in 5/5 folds
+        variance retained by PCA(10) on the standardized train split: 23.9%
+  k=12  Logistic regression  CV acc 0.580 +/- 0.014  (folds 0.570, 0.570, 0.593, 0.598, 0.570)  13s
+        note: C at grid minimum 0.01 in 4/5 folds
+  k=12  RBF-SVM              CV acc 0.582 +/- 0.026  (folds 0.552, 0.585, 0.618, 0.560, 0.595)  35s
+        note: C at grid minimum 0.1 in 4/5 folds; gamma at grid minimum 0.01 in 5/5 folds
+        variance retained by PCA(12) on the standardized train split: 26.9%
+
+==============================================================================
+Headroom table (mean CV accuracy on the train split; RBF-SVM / logistic regression)
+==============================================================================
+  AG News (Business vs Sci/Tech)  [OK]
+    k= 4  SVM 0.893 +/- 0.028   LR 0.883 +/- 0.023   variance retained 10.7%   gate: pass
+    k= 6  SVM 0.897 +/- 0.027   LR 0.882 +/- 0.024   variance retained 14.2%   gate: pass
+    k= 8  SVM 0.900 +/- 0.026   LR 0.884 +/- 0.027   variance retained 17.3%   gate: pass
+    k=10  SVM 0.908 +/- 0.022   LR 0.879 +/- 0.026   variance retained 19.9%   gate: pass
+    k=12  SVM 0.898 +/- 0.025   LR 0.879 +/- 0.026   variance retained 22.4%   gate: pass
+  SST-2 (sentence sentiment)  [OK]
+    k= 4  SVM 0.879 +/- 0.020   LR 0.881 +/- 0.023   variance retained 14.3%   gate: pass
+    k= 6  SVM 0.888 +/- 0.023   LR 0.887 +/- 0.022   variance retained 18.3%   gate: pass
+    k= 8  SVM 0.887 +/- 0.018   LR 0.882 +/- 0.020   variance retained 21.7%   gate: pass
+    k=10  SVM 0.884 +/- 0.015   LR 0.883 +/- 0.019   variance retained 24.7%   gate: pass
+    k=12  SVM 0.882 +/- 0.015   LR 0.885 +/- 0.019   variance retained 27.4%   gate: pass
+  Enron-Spam (Enron office email vs spam)  [OK]
+    k= 4  SVM 0.909 +/- 0.019   LR 0.903 +/- 0.013   variance retained 16.0%   gate: pass
+    k= 6  SVM 0.943 +/- 0.005   LR 0.934 +/- 0.007   variance retained 21.2%   gate: pass
+    k= 8  SVM 0.952 +/- 0.010   LR 0.950 +/- 0.002   variance retained 25.2%   gate: pass
+    k=10  SVM 0.959 +/- 0.009   LR 0.951 +/- 0.005   variance retained 28.5%   gate: pass
+    k=12  SVM 0.958 +/- 0.005   LR 0.950 +/- 0.005   variance retained 31.3%   gate: pass
+  LIAR (statement truthfulness)  [OK]
+    k= 4  SVM 0.582 +/- 0.026   LR 0.581 +/- 0.040   variance retained 12.7%   gate: FAIL
+    k= 6  SVM 0.587 +/- 0.014   LR 0.578 +/- 0.025   variance retained 16.8%   gate: FAIL
+    k= 8  SVM 0.589 +/- 0.020   LR 0.583 +/- 0.016   variance retained 20.5%   gate: FAIL
+    k=10  SVM 0.590 +/- 0.021   LR 0.581 +/- 0.015   variance retained 23.9%   gate: FAIL
+    k=12  SVM 0.582 +/- 0.026   LR 0.580 +/- 0.014   variance retained 26.9%   gate: FAIL
+
+==============================================================================
+Gate and proposed k
+==============================================================================
+  AG News (Business vs Sci/Tech)                k with results [4, 6, 8, 10, 12]; fails at k = none
+  SST-2 (sentence sentiment)                    k with results [4, 6, 8, 10, 12]; fails at k = none
+  Enron-Spam (Enron office email vs spam)       k with results [4, 6, 8, 10, 12]; fails at k = none
+  LIAR (statement truthfulness)                 k with results [4, 6, 8, 10, 12]; fails at k = [4, 6, 8, 10, 12]
+  NO candidate k passes for every task. Checkpoint 1: options are to drop the failing task or to switch compression to NCA for all tasks. Nothing is changed automatically.
+
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/results/tables/03_headroom_train1000.csv
+  wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/reports/figures/03_headroom_train1000.png

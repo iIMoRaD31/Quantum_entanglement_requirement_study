@@ -1,0 +1,62 @@
+
+==============================================================================
+Environment and settings
+==============================================================================
+  python 3.10.12, torch 2.14.1+cpu (threads 2), transformers 5.20.2, sentence-transformers 6.2.0
+  N_min = 4644 per class (set by sst2); embedding class_rank < 4644 of every pool
+  cache: /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/data/embeddings/sentence-transformers__all-mpnet-base-v2
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2596.72it/s]
+  model sentence-transformers/all-mpnet-base-v2 on cpu; pipeline modules: ['Transformer', 'Pooling', 'Normalize']
+
+==============================================================================
+Task: ag_business_scitech = AG News (Business vs Sci/Tech)
+==============================================================================
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (180 > 128). Running this sequence through the model will result in indexing errors
+  Business: 0.0% of texts exceed 128 tokens (truncated); median 48 tokens, p95 65
+  Sci/Tech: 0.8% of texts exceed 128 tokens (truncated); median 47 tokens, p95 74
+  4644 rows per class in 10 parts: 0 cached, 10 to embed
+ag_business_scitech:   0%|          | 0/10 [00:00<?, ?part/s]ag_business_scitech:  10%|█         | 1/10 [02:55<26:23, 175.92s/part]ag_business_scitech:  20%|██        | 2/10 [05:35<22:10, 166.31s/part]ag_business_scitech:  30%|███       | 3/10 [08:07<18:39, 159.94s/part]ag_business_scitech:  40%|████      | 4/10 [10:36<15:32, 155.50s/part]ag_business_scitech:  50%|█████     | 5/10 [12:04<10:55, 131.00s/part]ag_business_scitech:  60%|██████    | 6/10 [14:39<09:17, 139.31s/part]ag_business_scitech:  70%|███████   | 7/10 [17:13<07:12, 144.09s/part]ag_business_scitech:  80%|████████  | 8/10 [20:01<05:03, 151.73s/part]ag_business_scitech:  90%|█████████ | 9/10 [22:39<02:33, 153.58s/part]ag_business_scitech: 100%|██████████| 10/10 [24:07<00:00, 133.49s/part]ag_business_scitech: 100%|██████████| 10/10 [24:07<00:00, 144.77s/part]
+  shape (9288, 768) float32; norms min 1.000000 mean 1.000000 max 1.000000; 24.2 min this run
+  norm check: max |norm - 1| = 1.79e-07 -> OK
+  re-encode check (first 4 rows, max abs diff vs stored): 4.47e-08
+
+==============================================================================
+Task: sst2 = SST-2 (sentence sentiment)
+==============================================================================
+  negative: 0.0% of texts exceed 128 tokens (truncated); median 24 tokens, p95 46
+  positive: 0.0% of texts exceed 128 tokens (truncated); median 24 tokens, p95 45
+  4644 rows per class in 10 parts: 0 cached, 10 to embed
+sst2:   0%|          | 0/10 [00:00<?, ?part/s]sst2:  10%|█         | 1/10 [01:25<12:48, 85.43s/part]sst2:  20%|██        | 2/10 [02:55<11:45, 88.25s/part]sst2:  30%|███       | 3/10 [04:25<10:23, 89.11s/part]sst2:  40%|████      | 4/10 [05:50<08:44, 87.40s/part]sst2:  50%|█████     | 5/10 [06:33<05:57, 71.53s/part]sst2:  60%|██████    | 6/10 [07:52<04:55, 73.84s/part]sst2:  70%|███████   | 7/10 [09:17<03:52, 77.47s/part]sst2:  80%|████████  | 8/10 [10:39<02:38, 79.11s/part]sst2:  90%|█████████ | 9/10 [12:02<01:20, 80.15s/part]sst2: 100%|██████████| 10/10 [12:47<00:00, 69.26s/part]sst2: 100%|██████████| 10/10 [12:47<00:00, 76.71s/part]
+  shape (9288, 768) float32; norms min 1.000000 mean 1.000000 max 1.000000; 12.8 min this run
+  norm check: max |norm - 1| = 1.79e-07 -> OK
+  re-encode check (first 4 rows, max abs diff vs stored): 5.96e-08
+
+==============================================================================
+Task: enron_spam = Enron-Spam (Enron office email vs spam)
+==============================================================================
+  ham: 32.2% of texts exceed 256 tokens (truncated); median 157 tokens, p95 847
+  spam: 32.5% of texts exceed 256 tokens (truncated); median 165 tokens, p95 1265
+  4644 rows per class in 10 parts: 0 cached, 10 to embed
+enron_spam:   0%|          | 0/10 [00:00<?, ?part/s]enron_spam:  10%|█         | 1/10 [08:52<1:19:50, 532.29s/part]enron_spam:  20%|██        | 2/10 [17:44<1:10:58, 532.36s/part]enron_spam:  30%|███       | 3/10 [27:13<1:04:04, 549.17s/part]enron_spam:  40%|████      | 4/10 [33:25<47:55, 479.24s/part]  enron_spam:  50%|█████     | 5/10 [36:23<30:53, 370.63s/part]enron_spam:  60%|██████    | 6/10 [43:10<25:31, 382.96s/part]enron_spam:  70%|███████   | 7/10 [49:43<19:18, 386.22s/part]enron_spam:  80%|████████  | 8/10 [55:19<12:20, 370.19s/part]enron_spam:  90%|█████████ | 9/10 [1:02:16<06:24, 384.63s/part]enron_spam: 100%|██████████| 10/10 [1:06:47<00:00, 349.80s/part]enron_spam: 100%|██████████| 10/10 [1:06:47<00:00, 400.78s/part]
+  shape (9288, 768) float32; norms min 1.000000 mean 1.000000 max 1.000000; 66.9 min this run
+  norm check: max |norm - 1| = 1.79e-07 -> OK
+  re-encode check (first 4 rows, max abs diff vs stored): 0.00e+00
+
+==============================================================================
+Task: liar = LIAR (statement truthfulness)
+==============================================================================
+  real: 0.0% of texts exceed 128 tokens (truncated); median 23 tokens, p95 42
+  fake: 0.0% of texts exceed 128 tokens (truncated); median 22 tokens, p95 41
+  4644 rows per class in 10 parts: 0 cached, 10 to embed
+liar:   0%|          | 0/10 [00:00<?, ?part/s]liar:  10%|█         | 1/10 [01:16<11:28, 76.45s/part]liar:  20%|██        | 2/10 [02:30<09:58, 74.84s/part]liar:  30%|███       | 3/10 [03:48<08:54, 76.34s/part]liar:  40%|████      | 4/10 [05:11<07:54, 79.02s/part]liar:  50%|█████     | 5/10 [05:56<05:34, 66.84s/part]liar:  60%|██████    | 6/10 [07:14<04:42, 70.56s/part]liar:  70%|███████   | 7/10 [08:20<03:26, 68.94s/part]liar:  80%|████████  | 8/10 [09:27<02:16, 68.45s/part]liar:  90%|█████████ | 9/10 [10:34<01:08, 68.10s/part]liar: 100%|██████████| 10/10 [11:12<00:00, 58.62s/part]liar: 100%|██████████| 10/10 [11:12<00:00, 67.22s/part]
+  shape (9288, 768) float32; norms min 1.000000 mean 1.000000 max 1.000000; 11.2 min this run
+  norm check: max |norm - 1| = 1.79e-07 -> OK
+  re-encode check (first 4 rows, max abs diff vs stored): 6.71e-08
+
+==============================================================================
+Summary
+==============================================================================
+  AG News (Business vs Sci/Tech)                OK  shape (9288, 768)  parts embedded this run 10  truncated 0.0% / 0.8%  24.2 min
+  SST-2 (sentence sentiment)                    OK  shape (9288, 768)  parts embedded this run 10  truncated 0.0% / 0.0%  12.8 min
+  Enron-Spam (Enron office email vs spam)       OK  shape (9288, 768)  parts embedded this run 10  truncated 32.2% / 32.5%  66.9 min
+  LIAR (statement truthfulness)                 OK  shape (9288, 768)  parts embedded this run 10  truncated 0.0% / 0.0%  11.2 min

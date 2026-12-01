@@ -1,0 +1,15 @@
+wrote /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/results/predictions/predictions_20261029T052221Z.json
+
+Locked orderings (least -> most nonlinear = predicted to need the least -> most entangling capability):
+  all_tasks                        [main     ] Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)  <  LIAR (statement truthfulness)
+  gate_passing_tasks               [secondary] Enron-Spam (Enron office email vs spam)  <  SST-2 (sentence sentiment)  <  AG News (Business vs Sci/Tech)
+  gap_only_all_tasks               [secondary] SST-2 (sentence sentiment)  <  Enron-Spam (Enron office email vs spam)  <  LIAR (statement truthfulness)  <  AG News (Business vs Sci/Tech)
+  gap_only_gate_passing_tasks      [secondary] SST-2 (sentence sentiment)  <  Enron-Spam (Enron office email vs spam)  <  AG News (Business vs Sci/Tech)
+  deviation: LIAR (statement truthfulness) is below the headroom gate (RBF-SVM CV accuracy 0.5997 < 0.6) and is kept by the user's decision of 2026-10-29, a documented deviation from pre-registered rule 1 (CLAUDE.md Step 3).
+
+Now run these git commands yourself (this script never runs git):
+  git add -A
+  git status            # check: no data/ or large files staged
+  git commit -m "Lock nonlinearity prediction (predictions_20261029T052221Z.json)"
+  git tag predictions-locked
+Then paste the output of: git log --oneline -1 && git tag

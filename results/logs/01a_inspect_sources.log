@@ -1,0 +1,492 @@
+
+==============================================================================
+Environment
+==============================================================================
+  python 3.10.12 on Linux-5.15.0-198-generic-x86_64-with-glibc2.35
+  numpy 2.2.6
+  pandas 2.3.3
+  sklearn 1.7.2
+  datasets 5.1.0
+  pyarrow 25.0.1
+  examples needed per class (train + val + test, current config): 1750
+
+==============================================================================
+Source: ag_business_scitech
+==============================================================================
+  loaded HF dataset 'fancyzhx/ag_news' {}
+  splits: ['train', 'test']
+  features: {'text': Value('string'), 'label': ClassLabel(names=['World', 'Sports', 'Business', 'Sci/Tech'])}
+  label names: ['World', 'Sports', 'Business', 'Sci/Tech']
+
+--- Split sizes and raw label counts
+  train: 120000 rows
+    0 (World): 30000
+    1 (Sports): 30000
+    2 (Business): 30000
+    3 (Sci/Tech): 30000
+  test: 7600 rows
+    0 (World): 1900
+    1 (Sports): 1900
+    2 (Business): 1900
+    3 (Sci/Tech): 1900
+
+--- Text length per split (whitespace words / characters)
+  train: words: min=8 p5=23 median=37 mean=37.8 p95=53 max=177
+  train: chars: min=100 p5=144 median=232 mean=236.5 p95=343 max=1012
+  test: words: min=11 p5=23 median=37 mean=37.7 p95=52 max=137
+  test: chars: min=100 p5=142 median=231 mean=235.3 p95=336 max=892
+
+--- Cross-split overlap
+  train & test: 4 shared whitespace-normalized texts
+
+--- Check: source labels kept for Business vs Sci/Tech
+  source label 2 -> 0: dataset name 'Business', config expects 'Business' -> OK
+  source label 3 -> 1: dataset name 'Sci/Tech', config expects 'Sci/Tech' -> OK
+
+--- Broken-entity check BEFORE the fix (kept classes only)
+  broken numeric entity (e.g. #39;)                  class0= 28.2% class1= 22.2%   e.g. ...for the year as oil prices surged past #36;46\a barrel, offsetting a positive outlo...
+  named entity (quot; amp; lt; gt; nbsp;)            class0= 13.8% class1=  9.9%   e.g. ...lumnist Steve Bailey (''Summer Sizzler, quot; Aug. 11), at the killings in the city's...
+  HTML tag                                           class0=  0.0% class1=  0.0%
+  URL (http:// or www.)                              class0=  5.1% class1=  1.0%   e.g. ...TISEMENT&lt;/p&gt;&lt;p&gt;&lt;img src="http://ad.doubleclick.net/ad/idg.us.ifw.general/ibmpseries;sz=1x1;ord=200301151450?" width="1" height="1" border="0"/&gt;&lt...
+  email address                                      class0=  0.0% class1=  0.0%
+  tokenized URL leftover ('http : / /', 'www . x')   class0=  0.0% class1=  0.0%
+  tokenized email leftover ('name @ domain')         class0=  0.0% class1=  0.0%
+  texts changed by fix_broken_entities: 21469 (class 0: 12239, class 1: 9230)
+    before: Stocks End Up, But Near Year Lows (Reuters) Reuters - Stocks ended slightly higher on Friday\but stayed near lows for the year as oil prices surged past #36;46\a barrel, offsetting a positive outlook ...
+    after:  Stocks End Up, But Near Year Lows (Reuters) Reuters - Stocks ended slightly higher on Friday\but stayed near lows for the year as oil prices surged past $46\a barrel, offsetting a positive outlook fro...
+    before: Money Funds Fell in Latest Week (AP) AP - Assets of the nation's retail money market mutual funds fell by #36;1.17 billion in the latest week to #36;849.98 trillion, the Investment Company Institute s...
+    after:  Money Funds Fell in Latest Week (AP) AP - Assets of the nation's retail money market mutual funds fell by $1.17 billion in the latest week to $849.98 trillion, the Investment Company Institute said Th...
+    before: Safety Net (Forbes.com) Forbes.com - After earning a PH.D. in Sociology, Danny Bazil Riley started to work as the general manager at a commercial real estate firm at an annual base salary of #36;70,00...
+    after:  Safety Net (Forbes.com) Forbes.com - After earning a PH.D. in Sociology, Danny Bazil Riley started to work as the general manager at a commercial real estate firm at an annual base salary of $70,000. ...
+  fix_broken_entities is ON in the config: the report below uses fixed texts.
+
+--- Binary view: all labeled splits pooled, binary_map {2: 0, 3: 1}
+  dropped (raw label not in binary_map): {1: 31900, 0: 31900}
+  0 (Business): 31900
+  1 (Sci/Tech): 31900
+
+--- Text length per class
+  class 0: words: min=8 p5=25 median=37 mean=37.5 p95=50 max=134
+  class 0: chars: min=100 p5=158 median=234 mean=238.7 p95=353 max=968
+  class 1: words: min=8 p5=20 median=36 mean=37.2 p95=56 max=177
+  class 1: chars: min=81 p5=130 median=228 mean=234.9 p95=360 max=1002
+
+--- Formatting check (share of texts per class)
+  broken numeric entity (e.g. #39;)                  class0=  0.0% class1=  0.0%
+  named entity (quot; amp; lt; gt; nbsp;)            class0=  0.0% class1=  0.0%
+  HTML tag                                           class0=  7.4% class1=  4.7%   e.g. ...he Adaptive Enterprise that can't adapt <strong>Opinion</strong> SAP hardly to blame...
+  URL (http:// or www.)                              class0=  5.1% class1=  1.0%   e.g. ...ursday.<p>ADVERTISEMENT</p><p><img src="http://ad.doubleclick.net/ad/idg.us.ifw.general/ibmpseries;sz=1x1;ord=200301151450?" width="1" height="1" border="0"/><a hre...
+  email address                                      class0=  0.0% class1=  0.0%
+  tokenized URL leftover ('http : / /', 'www . x')   class0=  0.0% class1=  0.0%
+  tokenized email leftover ('name @ domain')         class0=  0.0% class1=  0.0%
+
+--- Source-marker check (provenance candidates)
+  class 0 (Business):
+    most common '(...)': 'Reuters' 18.4%, 'CBS.MW' 1.5%, 'AFP' 1.1%, 'AP' 0.8%, 'Dow Jones' 0.7%, 'Update1' 0.6%, 'CP' 0.5%, 'Update2' 0.5%, 'newratings.com' 0.4%, 'CNN/Money' 0.3%, 'Update3' 0.3%, 'Forbes.com' 0.2%
+    most common text before first ' - ': 'NEW YORK (Reuters)' 6.0%, 'SAN FRANCISCO (CBS.MW)' 0.4%, 'SAN FRANCISCO (Reuters)' 0.4%, 'NEW YORK (CNN/Money)' 0.3%, '<b>...</b> TORONTO (CP)' 0.3%, 'NEW YORK (CBS.MW)' 0.2%, 'LOS ANGELES (Reuters)' 0.2%, 'Percent (Reuters) Reuters' 0.1%, 'Data  TOKYO (Reuters)' 0.1%, 'Profit (Reuters) Reuters' 0.1%, 'Data  LONDON (Reuters)' 0.1%, 'Data (Reuters) Reuters' 0.1%
+    examples containing '(Reuters)':
+      Wall St. Bears Claw Back Into the Black (Reuters) Reuters - Short-sellers, Wall Street's dwindling\band of ultra-cynics, are seeing green again.
+      Carlyle Looks Toward Commercial Aerospace (Reuters) Reuters - Private investment firm Carlyle Group,\which has a reputation for making well-timed and occasionally\controversial plays in the defense in...
+      Oil and Economy Cloud Stocks' Outlook (Reuters) Reuters - Soaring crude prices plus worries\about the economy and the outlook for earnings are expected to\hang over the stock market next week during t...
+  class 1 (Sci/Tech):
+    most common '(...)': 'AP' 6.7%, 'Reuters' 6.4%, 'NewsFactor' 0.8%, 'AFP' 0.7%, 'washingtonpost.com' 0.6%, 'PC World' 0.6%, 'Quote, Chart' 0.5%, 'SPACE.com' 0.5%, 'Ziff Davis' 0.5%, 'InfoWorld' 0.4%, 'COMPUTERWORLD' 0.3%, 'USATODAY.com' 0.3%
+    most common text before first ' - ': 'World) PC World' 0.6%, 'Davis) Ziff Davis' 0.5%, 'SAN FRANCISCO (Reuters)' 0.3%, '(IDG NEWS SERVICE)' 0.3%, 'NEW YORK (Reuters)' 0.3%, 'LOS ANGELES (Reuters)' 0.2%, "Investor's Business Daily" 0.1%, 'NEW YORK (AP)' 0.1%, 'The Motley Fool' 0.1%, 'HealthDay Reporter    HealthDayNews' 0.1%, 'JOSE, Calif. (AP)' 0.1%, 'SAN FRANCISCO (AP)' 0.1%
+    examples containing '(AP)':
+      Hacker Cracks Apple's Streaming Technology (AP) AP - The Norwegian hacker famed for developing DVD encryption-cracking software has apparently struck again  this time breaking the locks on Apple Comp...
+      Charley's Force Took Experts by Surprise (AP) AP - Hurricane Charley's 145-mph force took forecasters by surprise and showed just how shaky a science it still is to predict a storm's intensity  even ...
+      Science, Politics Collide in Election Year (AP) AP - With more than 4,000 scientists, including 48 Nobel Prize winners, having signed a statement opposing the Bush administration's use of scientific a...
+
+--- Dedupe (agreed procedure: whitespace-normalize, drop conflicting texts, drop duplicates)
+  rows in: 63800
+  conflicting-label texts: 12 (24 rows removed)
+  duplicate rows removed: 41
+  class 0 (Business) after dedupe: 31870
+  class 1 (Sci/Tech) after dedupe: 31865
+  MAXIMUM BALANCED SIZE per class: 31865 (current config needs 1750: OK)
+
+--- Quick look: words that differ most between classes
+  words whose presence differs most between classes (fraction of texts containing the word):
+    'reuters'                class1=0.065  class0=0.186  diff=-0.121
+    'said'                   class1=0.121  class0=0.240  diff=-0.118
+    'oil'                    class1=0.003  class0=0.118  diff=-0.115
+    'on'                     class1=0.332  class0=0.437  diff=-0.106
+    'prices'                 class1=0.009  class0=0.109  diff=-0.101
+    'stocks'                 class1=0.002  class0=0.102  diff=-0.100
+    'us'                     class1=0.047  class0=0.147  diff=-0.100
+    'microsoft'              class1=0.109  class0=0.014  diff=+0.095
+    'york'                   class1=0.014  class0=0.107  diff=-0.093
+    'as'                     class1=0.138  class0=0.224  diff=-0.086
+    'in'                     class1=0.431  class0=0.511  diff=-0.080
+    'is'                     class1=0.227  class0=0.149  diff=+0.079
+    'percent'                class1=0.018  class0=0.095  diff=-0.077
+    'software'               class1=0.098  class0=0.022  diff=+0.076
+    'internet'               class1=0.092  class0=0.016  diff=+0.076
+
+--- Examples
+  [class 0 Business] Cazenove Loses Independence with JPM Deal LONDON (Reuters) - UK brokerage Cazenove effectively gave up 181 years of independence on Friday when it sealed a joint venture with J.P. Morgan Chase Co., designed to lift the U.S. bank's UK presence and give Cazenove a broader reach.
+  [class 0 Business] Allied raises glass to 6 profit rise ALLIED Domeq, the worlds second-biggest spirits maker, today toasted an "excellent year " with news of a six per cent rise in annual profit.
+  [class 0 Business] Ex-Vivendi Boss Is Fined 1 Million Euros French regulators fined Vivendi Universal (EAUG.PA: Quote, Profile, Research) and its former CEO Jean-Marie Messier one million euros each on Tuesday for
+  [class 1 Sci/Tech] Generic Superheroes  Scripted, produced, cast, costumed, shot, edited and vigorously promoted by Darren Brandl, Generic Superheroes,  a 35-minute comedic-action-adventure parody, makes full use of both Final Cut Pro and Soundtrack. Every costume,  says the recent high school graduate proudly, ...
+  [class 1 Sci/Tech] Museum welcomes flesh-eating bugs London museum takes charge of 100 flesh-eating beetles used to strip animal carcasses down to bare bones.
+  [class 1 Sci/Tech] Hackers revive iTunes music sharing A group of anonymous programmers has released new software that allows music to be swapped via Apple Computer 's popular iTunes jukebox.
+
+==============================================================================
+Source: sst2
+==============================================================================
+Repo card metadata block was not found. Setting CardData to empty.
+  loaded HF dataset 'SetFit/sst2' {}
+  splits: ['train', 'validation', 'test']
+  features: {'text': Value('string'), 'label': Value('int64'), 'label_text': Value('string')}
+
+--- Split sizes and raw label counts
+  train: 6920 rows
+    0: 3310
+    1: 3610
+  validation: 872 rows
+    0: 428
+    1: 444
+  test: 1821 rows
+    0: 912
+    1: 909
+
+--- Text length per split (whitespace words / characters)
+  train: words: min=2 p5=6 median=19 mean=19.3 p95=36 max=52
+  train: chars: min=5 p5=28 median=99 mean=103.8 p95=195 max=283
+  validation: words: min=2 p5=6 median=19 mean=19.5 p95=34 max=47
+  validation: chars: min=5 p5=32 median=103 mean=105.2 p95=188 max=252
+  test: words: min=2 p5=7 median=18 mean=19.2 p95=35 max=56
+  test: chars: min=5 p5=32 median=100 mean=103.3 p95=192 max=256
+
+--- Cross-split overlap
+  train & validation: 0 shared whitespace-normalized texts
+  train & test: 2 shared whitespace-normalized texts
+  validation & test: 0 shared whitespace-normalized texts
+
+--- label vs label_text (all splits pooled)
+label_text  negative  positive
+label                         
+0               4650         0
+1                  0      4963
+
+--- Sentence-level verification (CLAUDE.md 3.1)
+  [PASS] split 'train' present
+  [PASS] split 'train' has 6920 rows, within 2% of ~6920
+  [PASS] split 'train' labels [0, 1] are exactly {0, 1}
+  [PASS] split 'validation' present
+  [PASS] split 'validation' has 872 rows, within 2% of ~872
+  [PASS] split 'validation' labels [0, 1] are exactly {0, 1}
+  [PASS] split 'test' present
+  [PASS] split 'test' has 1821 rows, within 2% of ~1821
+  [PASS] split 'test' labels [0, 1] are exactly {0, 1}
+  SST-2 sentence-level verdict: ALL CHECKS PASSED
+
+--- Binary view: all labeled splits pooled, binary_map {0: 0, 1: 1}
+  dropped (raw label not in binary_map): none
+  0 (negative): 4650
+  1 (positive): 4963
+
+--- Text length per class
+  class 0: words: min=2 p5=6 median=18 mean=19.2 p95=35 max=52
+  class 0: chars: min=5 p5=27 median=98 mean=101.7 p95=189 max=266
+  class 1: words: min=2 p5=6 median=19 mean=19.5 p95=36 max=56
+  class 1: chars: min=5 p5=31 median=101 mean=105.7 p95=197 max=283
+
+--- Formatting check (share of texts per class)
+  broken numeric entity (e.g. #39;)                  class0=  0.0% class1=  0.0%
+  named entity (quot; amp; lt; gt; nbsp;)            class0=  0.0% class1=  0.0%
+  HTML tag                                           class0=  0.0% class1=  0.0%
+  URL (http:// or www.)                              class0=  0.0% class1=  0.0%
+  email address                                      class0=  0.0% class1=  0.0%
+  tokenized URL leftover ('http : / /', 'www . x')   class0=  0.0% class1=  0.0%
+  tokenized email leftover ('name @ domain')         class0=  0.0% class1=  0.0%
+
+--- Source-marker check (provenance candidates)
+  class 0 (negative):
+    most common '(...)': none
+    most common text before first ' - ': 'of the movie' 0.0%, 'a little scattered' 0.0%, 'fascinating curiosity piece' 0.0%, "much ai n't" 0.0%, 'libertine and agitator' 0.0%, 'moldy-oldie , not-nearly' 0.0%, 'his picture-perfect life' 0.0%, 'sees working women' 0.0%, 'a hit' 0.0%, "` we 're" 0.0%, 'soulless and' 0.0%, 'live up to' 0.0%
+  class 1 (positive):
+    most common '(...)': none
+    most common text before first ' - ': 'number of levels' 0.0%, 'tone just right' 0.0%, 'purposefully reductive movie' 0.0%, 'a gorgeous film' 0.0%, 'of iconoclastic abandon' 0.0%, ', very silly' 0.0%, "'s all bluster" 0.0%, 'in birthday girl' 0.0%, 'diverting and modest' 0.0%, 'to the parents' 0.0%, 'most unlikely place' 0.0%, 'of the supernatural' 0.0%
+
+--- Dedupe (agreed procedure: whitespace-normalize, drop conflicting texts, drop duplicates)
+  rows in: 9613
+  conflicting-label texts: 0 (0 rows removed)
+  duplicate rows removed: 11
+  class 0 (negative) after dedupe: 4644
+  class 1 (positive) after dedupe: 4958
+  MAXIMUM BALANCED SIZE per class: 4644 (current config needs 1750: OK)
+
+--- Quick look: words that differ most between classes
+  words whose presence differs most between classes (fraction of texts containing the word):
+    'and'                    class1=0.506  class0=0.386  diff=+0.120
+    'movie'                  class1=0.093  class0=0.141  diff=-0.048
+    'of'                     class1=0.425  class0=0.379  diff=+0.047
+    'to'                     class1=0.273  class0=0.319  diff=-0.046
+    'too'                    class1=0.012  class0=0.055  diff=-0.043
+    'with'                   class1=0.149  class0=0.111  diff=+0.038
+    'film'                   class1=0.152  class0=0.114  diff=+0.038
+    'like'                   class1=0.044  class0=0.077  diff=-0.033
+    'bad'                    class1=0.005  class0=0.038  diff=-0.033
+    'an'                     class1=0.126  class0=0.095  diff=+0.030
+    'or'                     class1=0.026  class0=0.056  diff=-0.030
+    'just'                   class1=0.025  class0=0.050  diff=-0.025
+    'no'                     class1=0.019  class0=0.042  diff=-0.023
+    'best'                   class1=0.032  class0=0.009  diff=+0.023
+    'so'                     class1=0.035  class0=0.057  diff=-0.022
+
+--- Examples
+  [class 0 negative] ... liotta is put in an impossible spot because his character 's deceptions ultimately undo him and the believability of the entire scenario .
+  [class 0 negative] in a big corner office in hell , satan is throwing up his hands in surrender , is firing his r&d people , and has decided he will just screen the master of disguise 24\/7 .
+  [class 0 negative] little more than a frothy vanity project .
+  [class 1 positive] a rollicking ride , with jaw-dropping action sequences , striking villains , a gorgeous color palette , astounding technology , stirring music and a boffo last hour that leads up to a strangely sinister happy ending .
+  [class 1 positive] even when he 's not at his most critically insightful , godard can still be smarter than any 50 other filmmakers still at work .
+  [class 1 positive] `` mr. deeds '' is suitable summer entertainment that offers escapism without requiring a great deal of thought .
+
+==============================================================================
+Source: enron_spam
+==============================================================================
+Repo card metadata block was not found. Setting CardData to empty.
+Generating train split:   0%|          | 0/31716 [00:00<?, ? examples/s]Generating train split:  11%|█         | 3360/31716 [00:00<00:01, 21046.84 examples/s]Generating train split:  31%|███       | 9814/31716 [00:00<00:00, 31727.25 examples/s]Generating train split:  53%|█████▎    | 16705/31716 [00:00<00:00, 36494.48 examples/s]Generating train split:  73%|███████▎  | 23124/31716 [00:00<00:00, 40941.50 examples/s]Generating train split:  93%|█████████▎| 29640/31716 [00:00<00:00, 41582.22 examples/s]Generating train split: 100%|██████████| 31716/31716 [00:00<00:00, 39556.94 examples/s]
+Generating test split:   0%|          | 0/2000 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 2000/2000 [00:00<00:00, 30294.50 examples/s]
+  loaded HF dataset 'SetFit/enron_spam' {}
+  splits and sizes: {train: 31716, test: 2000}
+  columns: ['message_id', 'text', 'label', 'label_text', 'subject', 'message', 'date']
+  features: {'message_id': Value('int64'), 'text': Value('string'), 'label': Value('int64'), 'label_text': Value('string'), 'subject': Value('string'), 'message': Value('string'), 'date': Value('timestamp[s]')}
+  columns never used as model input: ['message_id', 'text', 'date']
+  ClassLabel names: None
+
+--- Missing or empty subject / message per split
+  train: empty/missing subject 274, empty/missing message 345
+  test: empty/missing subject 15, empty/missing message 26
+
+--- Split sizes and raw label counts
+  train: 31716 rows
+    0: 15553
+    1: 16163
+  test: 2000 rows
+    0: 992
+    1: 1008
+
+--- Text length per split (whitespace words / characters)
+  train: words: min=0 p5=23 median=153 mean=311.0 p95=949 max=45450
+  train: chars: min=1 p5=100 median=712 mean=1507.4 p95=4661 max=228368
+  test: words: min=1 p5=21 median=150 mean=304.1 p95=893 max=22467
+  test: chars: min=5 p5=91 median=706 mean=1481.6 p95=4374 max=115782
+
+--- Cross-split overlap
+  train & test: 372 shared whitespace-normalized texts
+
+--- Evidence for the label encoding (config assumes {0: 'ham', 1: 'spam'})
+label_text    ham   spam
+label                   
+0           16545      0
+1               0  17171
+  raw label 0 -> 0 (ham): label_text values ['ham'] -> OK
+  raw label 1 -> 1 (spam): label_text values ['spam'] -> OK
+
+--- Raw examples (subject + newline + message, unnormalized, first chars)
+  [raw label 1] 'conference in dc . july 20 - 21 , 2005\n4 th rebuilding iraq conference charset = iso - 8859 - 1 " >\n'
+  [raw label 1] 're : [ 618 ]\nquality drugs at very reasonable prices . viagra at $ 3 . 19\nit is only one click away\n'
+  [raw label 0] "write off of meter 74 volumes\naimee :\nthe volumes that we determined to be written off at this meter need to go\ninto mops . please get a copy of a formal letter that clem has prepared for\nother write - off ' s and send to daren farmer for approval . get daren to put\nthe proper deal tickets in mops and then let me know how to path this gas . i\nwill then set up accounting arrangements and get these volumes in the\nsystem . the months in question are november and december of 1999 , february\n2000 , and june 2000 .\ndo you think that we can get this accomplished by october 31 , 2000 ? if not ,\nplease let me know a date when you think that we can get this resolved .\nthanks ,\nfred"
+
+--- Cleaning preview (config datasets.enron_spam.cleaning)
+  settings: {'enabled': True, 'lowercase': False, 'url_placeholder': 'URL', 'email_placeholder': 'EMAIL', 'min_words': 15}
+  URLs replaced: 0; email addresses replaced: 0
+  raw label 0: 16545 emails, 16292 kept with >= 15 words (253 dropped)
+  raw label 1: 17171 emails, 16592 kept with >= 15 words (579 dropped)
+  (check the formatting section below for tokenized URL/email leftovers the patterns miss)
+
+--- Binary view: all labeled splits pooled, binary_map {0: 0, 1: 1}
+  dropped (raw label not in binary_map): none
+  0 (ham): 16292
+  1 (spam): 16592
+
+--- Text length per class
+  class 0: words: min=15 p5=26 median=179 mean=367.3 p95=971 max=45450
+  class 0: chars: min=55 p5=122 median=818 mean=1734.1 p95=4556 max=228367
+  class 1: words: min=15 p5=33 median=142 mean=270.1 p95=946 max=8401
+  class 1: chars: min=35 p5=157 median=672 mean=1354.5 p95=5019 max=28752
+
+--- Formatting check (share of texts per class)
+  broken numeric entity (e.g. #39;)                  class0=  0.0% class1=  0.0%
+  named entity (quot; amp; lt; gt; nbsp;)            class0=  0.0% class1=  0.0%
+  HTML tag                                           class0=  0.0% class1=  0.0%
+  URL (http:// or www.)                              class0=  0.0% class1=  0.0%
+  email address                                      class0=  0.0% class1=  0.0%
+  tokenized URL leftover ('http : / /', 'www . x')   class0=  9.9% class1= 33.4%   e.g. ...virus found + + + + norman antivirus - www . norman . com...
+  tokenized email leftover ('name @ domain')         class0= 37.3% class1= 24.0%   e.g. ...ith barney ( 212 ) 816 - 2807 ray . niles @ ssmb . com s...
+
+--- Source-marker check (provenance candidates)
+  class 0 (ham):
+    most common '(...)': ' 713 ' 3.4%, ' s ' 2.1%, ' c ' 1.3%, ' fax ' 1.2%, ' 2 ' 0.7%, ' 1 ' 0.7%, ' bloomberg ' 0.7%, ' new york ' 0.7%, ' office ' 0.6%, ' reuters ' 0.6%, ' e - mail ' 0.6%, ' 0 ' 0.5%
+    most common text before first ' - ': ': parsing file' 3.9%, '. xls )' 1.5%, '. . .' 0.3%, 'texas 77002 713' 0.2%, 'schoppe enron americas' 0.2%, ', kim .' 0.2%, '713 ) 853' 0.2%, 'mid' 0.2%, 'revision # 1' 0.1%, 'enron mentions' 0.1%, 'chris calger 503' 0.1%, '98' 0.1%
+    examples containing '( 713 )':
+      iso memberships i forgot to add the various memberships for physical power trading . we should also add doe import / export licenses for canada and mexico . wscc membership wspp membership cal iso mem...
+      follow up on transport pv quantities the following table summarizes the pv quantities associated with the three transportation contracts owned by the navy yard . you may use this number to look at the...
+      ea event master schedule attached is the enron americas master schedule of events for 2001 . the approval process that was established in ea has enabled my department to easily track event costs and p...
+  class 1 (spam):
+    most common '(...)': ' b ' 2.3%, ' s ' 1.7%, ' a ' 1.6%, ' 1 ' 1.3%, ' e ' 1.2%, ' c ' 0.7%, ' normal ' 0.7%, ' 2 ' 0.6%, ' voip ' 0.6%, ' business wire ' 0.6%, ' wmb ' 0.5%, ' wgr ' 0.5%
+    most common text before first ' - ': '= ? utf' 0.8%, '= ? iso' 0.6%, '= koi 8' 0.6%, 'a woman ;' 0.6%, 'have been pre' 0.4%, 'is the qmail' 0.4%, 'charset = iso' 0.4%, 'revamping its front' 0.3%, 'for cheap high' 0.2%, 'cumshot ? spur' 0.2%, 'superviagra or cialis' 0.2%, '. ( otc' 0.2%
+    examples containing '( b )':
+      emerging growth stock profile vera , vcsc - brand new stock for your attention vocalscape inc - the stock symbo | is : vcsc breaking news released by the company on friday after the ciose - watch out ...
+      better stock performance from otc heip | ine homeland security investments the terror attacks on the united states on september 11 , 20 ol have changed the security landscape for the foreseeable futur...
+      investment idea executive hospitality corp ( ehpc ) operator of " joseph ' s " , a 500 - seat restaurant , catering and entertainment complex located at the ft . lauderdale executive airport in fort l...
+
+--- Dedupe (agreed procedure: whitespace-normalize, drop conflicting texts, drop duplicates)
+  rows in: 32884
+  conflicting-label texts: 0 (0 rows removed)
+  duplicate rows removed: 3415
+  class 0 (ham) after dedupe: 15356
+  class 1 (spam) after dedupe: 14113
+  MAXIMUM BALANCED SIZE per class: 14113 (current config needs 1750: OK)
+
+--- Quick look: words that differ most between classes
+  words whose presence differs most between classes (fraction of texts containing the word):
+    'enron'                  class1=0.000  class0=0.435  diff=-0.435
+    'subject'                class1=0.054  class0=0.389  diff=-0.334
+    'cc'                     class1=0.005  class0=0.318  diff=-0.314
+    'pm'                     class1=0.011  class0=0.287  diff=-0.276
+    'thanks'                 class1=0.045  class0=0.301  diff=-0.257
+    'am'                     class1=0.075  class0=0.331  diff=-0.256
+    '2001'                   class1=0.009  class0=0.263  diff=-0.255
+    '2000'                   class1=0.021  class0=0.257  diff=-0.236
+    'your'                   class1=0.549  class0=0.320  diff=+0.228
+    'on'                     class1=0.388  class0=0.613  diff=-0.226
+    'http'                   class1=0.282  class0=0.058  diff=+0.224
+    'please'                 class1=0.206  class0=0.426  diff=-0.220
+    'me'                     class1=0.136  class0=0.351  diff=-0.215
+    'here'                   class1=0.311  class0=0.109  diff=+0.203
+    'ect'                    class1=0.001  class0=0.197  diff=-0.196
+
+--- Examples
+  [class 0 ham] power 2000 to all whom it may concern : i would like to register my associate zimin lu as my guest at power 2000 conference in houston in may . thanks . vince kaminski - - - - - - - - - - - - - - - - - - - - - - forwarded by vince j kaminski / hou / ect on 02 / 17 / 2000 08 : 04 am - - - - - - - - -...
+  [class 0 ham] vastar resources , inc . gary , production from the high island larger block a - 1 # 2 commenced on saturday at 2 : 00 p . m . at about 6 , 500 gross . carlos expects between 9 , 500 and 10 , 000 gross for tomorrow . vastar owns 68 % of the gross production . george x 3 - 6992 - - - - - - - - - - - ...
+  [class 0 ham] re : our discussion mike , there might be a place for steve in our unit supporting ees . i shall forward the resume to my associates supporting the facility management effort . thanks for thinking about us . vince p . s . krishna , osman , can you take a look at the attached resume ? steve has no fi...
+  [class 1 spam] [ ilug ] ( no subject ) suppliers of computers , printers , etc . & consumables central data supplies 24 , middleton road , banbury , oxon , oxl 6 4 qj . tel : 01295 271666 fax 01295 256876 est 1985 good afternoon , please find below the pricing and specification of the laptops which currently have ...
+  [class 1 spam] eshopkey + ??????????? ! ?? eshopkey ( http : / / www . eshopkey . net ) ???????? ??? ?????????? ??? ??? ????????? ???? ???????????? ???????? ??? ???? ? ?? ???? ???????? ????? . ? ? ????????? ?? ???????? ??? ??? ????? ??????????? ??????? ???? online ???????????? ???????????? , ??? ????? ?? ?????????...
+  [class 1 spam] perfect logo charset = koi 8 - r " > thinking of breathing new life into your business ? start from revamping its front - end - logo and visuai identity . loqodentity offers creative custom design of logos , stationery and web - sites . under our carefui hand these powerfui marketinq tools will brin...
+
+==============================================================================
+Source: liar
+==============================================================================
+  could not load 'ucsbnlp/liar' {}: RuntimeError: Dataset scripts are no longer supported, but found liar.py
+  could not load 'ucsbnlp/liar' {'revision': 'refs/convert/parquet'}: DatasetNotFoundError: Revision 'refs/convert/parquet' doesn't exist for dataset 'ucsbnlp/liar' on the Hub.
+  Hugging Face route failed (RuntimeError); using local files.
+  read LIAR from /home/iimorad31/Desktop/AUI/2026/Capstone/code/contribution_1/data/raw/liar: train 10269, validation 1284, test 1283
+
+--- Split sizes and raw label counts
+  train: 10269 rows
+    'barely-true': 1657
+    'false': 1998
+    'half-true': 2123
+    'mostly-true': 1966
+    'pants-fire': 842
+    'true': 1683
+  validation: 1284 rows
+    'barely-true': 237
+    'false': 263
+    'half-true': 248
+    'mostly-true': 251
+    'pants-fire': 116
+    'true': 169
+  test: 1283 rows
+    'barely-true': 214
+    'false': 250
+    'half-true': 267
+    'mostly-true': 249
+    'pants-fire': 92
+    'true': 211
+
+--- Text length per split (whitespace words / characters)
+  train: words: min=2 p5=8 median=17 mean=17.9 p95=33 max=66
+  train: chars: min=11 p5=46 median=99 mean=106.3 p95=191 max=395
+  validation: words: min=3 p5=8 median=17 mean=17.9 p95=32 max=57
+  validation: chars: min=17 p5=48 median=99 mean=106.8 p95=193 max=327
+  test: words: min=2 p5=8 median=16 mean=18.0 p95=32 max=48
+  test: chars: min=12 p5=47 median=99 mean=106.7 p95=192 max=289
+
+--- Cross-split overlap
+  train & validation: 5 shared whitespace-normalized texts
+  train & test: 4 shared whitespace-normalized texts
+  validation & test: 0 shared whitespace-normalized texts
+
+  raw labels not in binary_map: none
+
+--- Binary view: all labeled splits pooled, binary_map {'pants-fire': 1, 'false': 1, 'barely-true': 1, 'half-true': 0, 'mostly-true': 0, 'true': 0}
+  dropped (raw label not in binary_map): none
+  0 (real): 7167
+  1 (fake): 5669
+
+--- Text length per class
+  class 0: words: min=2 p5=8 median=17 mean=18.4 p95=33 max=66
+  class 0: chars: min=11 p5=49 median=101 mean=108.6 p95=194 max=395
+  class 1: words: min=2 p5=7 median=16 mean=17.3 p95=32 max=60
+  class 1: chars: min=11 p5=45 median=96 mean=103.7 p95=186 max=391
+
+--- Formatting check (share of texts per class)
+  broken numeric entity (e.g. #39;)                  class0=  0.0% class1=  0.0%
+  named entity (quot; amp; lt; gt; nbsp;)            class0=  0.0% class1=  0.0%
+  HTML tag                                           class0=  0.0% class1=  0.0%
+  URL (http:// or www.)                              class0=  0.0% class1=  0.0%
+  email address                                      class0=  0.0% class1=  0.0%
+  tokenized URL leftover ('http : / /', 'www . x')   class0=  0.0% class1=  0.0%
+  tokenized email leftover ('name @ domain')         class0=  0.0% class1=  0.0%
+
+--- Source-marker check (provenance candidates)
+  class 0 (real):
+    most common '(...)': 'and' 0.2%, 'is' 0.1%, 'Obama' 0.1%, 'are' 0.1%, 'the' 0.1%, 'health care' 0.1%, 'of' 0.1%, 'John McCain' 0.1%, 'Hillary Clinton' 0.1%, 'state' 0.1%, 'health insurance' 0.1%, 'McCain' 0.1%
+    most common text before first ' - ': 'Europe put together' 0.0%, 'Obama in Texas' 0.0%, 'before (Barack Obama)' 0.0%, 'needed to raise' 0.0%, 'previous 43 presidents' 0.0%, 'real job creation' 0.0%, '2,000 high schools' 0.0%, 'sheet metal workers' 0.0%, 'number of citations' 0.0%, '2016 was 62.9%' 0.0%, 'also up again' 0.0%, 'yet our caseload' 0.0%
+    examples containing '(and)':
+      In this last election in November, ... 63 percent of the American people chose not to vote, ... 80 percent of young people, (and) 75 percent of low-income workers chose not to vote.
+      On U.S.-Israeli relations, Prime Minister Benjamin Netanyahu set the record straight he said, our two countries have exactly the same policy (and) our security cooperation is unprecedented.
+      Doctors, nurses, hospitals, even the pharmaceutical industry, (and) AARP say that health reform makes sense to do.
+  class 1 (fake):
+    most common '(...)': 'and' 0.2%, 'health care' 0.2%, 'a' 0.1%, 'Hillary Clinton' 0.1%, 'Obamacare' 0.1%, 'the' 0.1%, 'President Barack Obama' 0.1%, 'sic' 0.1%, 'Barack Obama' 0.1%, 'Obama' 0.1%, 'are' 0.1%, 'Barack' 0.1%
+    most common text before first ' - ': 'in this country' 0.0%, 'dont get refills' 0.0%, 'over 10 years' 0.0%, 'by over 20%' 0.0%, 'third consecutive year' 0.0%, 'than 10 years' 0.0%, 'of North America' 0.0%, 'privatize Social Security' 0.0%, 'our tax dollars' 0.0%, 'that spent trillions' 0.0%, 'Oregon ranked 25th' 0.0%, 'dont support Democrats' 0.0%
+    examples containing '(and)':
+      Says the Obama administration spent taxpayer dollars on electric cars in Finland (and) windmills in China.
+      Thompson "voted against $250,000 caps on damages (and) almost anything that would make our legal system fairer."
+      He leant his name to a bill, did little or nothing three years ago to try to get it passed, (and) since then has done absolutely nothing other than disavow any attempt to move on the legislation.
+
+--- Dedupe (agreed procedure: whitespace-normalize, drop conflicting texts, drop duplicates)
+  rows in: 12836
+  conflicting-label texts: 4 (8 rows removed)
+  duplicate rows removed: 22
+  class 0 (real) after dedupe: 7154
+  class 1 (fake) after dedupe: 5652
+  MAXIMUM BALANCED SIZE per class: 5652 (current config needs 1750: OK)
+
+--- Quick look: words that differ most between classes
+  words whose presence differs most between classes (fraction of texts containing the word):
+    'in'                     class1=0.351  class0=0.425  diff=-0.075
+    'of'                     class1=0.329  class0=0.402  diff=-0.074
+    'than'                   class1=0.066  class0=0.135  diff=-0.069
+    'more'                   class1=0.058  class0=0.111  diff=-0.053
+    'percent'                class1=0.069  class0=0.118  diff=-0.049
+    'the'                    class1=0.572  class0=0.618  diff=-0.046
+    'to'                     class1=0.370  class0=0.325  diff=+0.045
+    'says'                   class1=0.255  class0=0.211  diff=+0.044
+    'obama'                  class1=0.091  class0=0.058  diff=+0.033
+    'and'                    class1=0.222  class0=0.255  diff=-0.033
+    'has'                    class1=0.105  class0=0.129  diff=-0.025
+    'care'                   class1=0.060  class0=0.036  diff=+0.024
+    'president'              class1=0.067  class0=0.044  diff=+0.023
+    'since'                  class1=0.020  class0=0.043  diff=-0.023
+    '000'                    class1=0.051  class0=0.073  diff=-0.022
+
+--- Examples
+  [class 0 real] Once our Blueprint for Prosperity is signed into law, we will have delivered $2 billion in tax relief.
+  [class 0 real] Were importing about 10 percent of our milk supply. Were Americas Dairyland, but yet we dont have enough milk in this state to meet the demand for our cheesemakers.
+  [class 0 real] The Iran nuclear deal is putting billions of dollars back into a country thats the worlds largest supporter of terrorism. We are actually giving them the money to fund the terrorists that are killing us and our allies.
+  [class 1 fake] Says Marco Rubio is the one for an open border.
+  [class 1 fake] A 2005 gay pride vote had nothing to do with discrimination.
+  [class 1 fake] Medicare monthly premiums will go up to $104.20 in 2012 and $247.00 in 2014 due to provisions incorporated in the Obamacare legislation, purposely delayed so as not to confuse the 2012 re-election campaigns.
+
+==============================================================================
+Summary
+==============================================================================
+  ag_business_scitech    OK         max balanced size per class: 31865
+  sst2                   OK         max balanced size per class: 4644
+  enron_spam             OK         max balanced size per class: 14113
+  liar                   OK         max balanced size per class: 5652
+  provisional N_min (before Step 1b's final processing): 4644 per class (sst2)

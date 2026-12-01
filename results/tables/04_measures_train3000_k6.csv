@@ -1,0 +1,185 @@
+task,display_name,k,variant,source,measure,full,sub_mean,sub_low,sub_high,n_sub
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,gap_abs,0.021166666666666445,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,gap_abs_fold_max,0.025833333333333375,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,gap_abs_fold_min,0.015833333333333255,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,gap_fold_sd,0.004191592113319812,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,lin_acc,0.8678333333333335,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,lin_acc_fold_max,0.8816666666666667,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,lin_acc_fold_min,0.855,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,n_folds,5.0,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,nonlin_acc,0.8889999999999999,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,nonlin_acc_fold_max,0.8975,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,nonlin_acc_fold_min,0.88,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,gap,rel_err_reduction,0.16015132408574878,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,c1,1.0,1.0,1.0,1.0,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,c2,0.0,0.0,0.0,0.0,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,cls_coef,0.43890104589699075,0.43805811168140285,0.43484690374166207,0.4416657920816301,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,density,0.8638203589487137,0.8638757032715147,0.8631602026463847,0.864571512294228,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f1.mean,0.9081532970964838,0.9079597959649036,0.9066344183011631,0.9098607671596646,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f1.sd,0.1513518451262225,0.1511005164122203,0.1456667131229835,0.15535961323671454,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f1v.mean,0.1692436361241858,0.16861512626396005,0.16412853462491023,0.1751467782859284,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f1v.sd,,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f2.mean,0.35114669830404144,0.3458023921893548,0.2910124445937165,0.3948133539494955,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f2.sd,,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f3.mean,0.9385,0.9331944444444444,0.8999791666666667,0.9469166666666666,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f3.sd,,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f4.mean,0.9021666666666667,0.892625,0.863484375,0.9135364583333333,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,f4.sd,,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,hubs.mean,0.7689123250020249,0.7665587671848307,0.7591392590945203,0.7736219479749276,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,hubs.sd,0.25680883152213446,0.25959714820216095,0.2520052920126218,0.26829400126585223,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,l1.mean,0.10146602305328256,0.10099973864750776,0.09872087476402303,0.10419329739732681,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,l1.sd,,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,l2.mean,0.1313333333333333,0.1310208333333333,0.1274427083333333,0.13721875,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,l2.sd,,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,l3.mean,0.10966666666666669,0.1049861111111111,0.09482812499999997,0.11407812499999997,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,l3.sd,,,,,0
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,lsc,0.9957446388888889,0.995073896122685,0.9946839301215278,0.995515021701389,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,n1,0.237,0.23654166666666668,0.22916666666666666,0.24763541666666666,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,n2.mean,0.3882325726091389,0.3891575236183314,0.3869338801339068,0.3930006693167011,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,n2.sd,0.11390395892696627,0.11318882552630957,0.11149997563382838,0.1153595195746652,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,n3.mean,0.15766666666666668,0.15722916666666667,0.15143229166666666,0.16286458333333334,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,n3.sd,0.3644585397912361,0.3640279468334092,0.3585017794795581,0.3692784009942444,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,n4.mean,0.10816666666666666,0.116625,0.10596354166666666,0.12769270833333332,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,n4.sd,0.31061667589186603,0.3208679277790837,0.3078220882236341,0.3337806784315364,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,t1,0.415,0.42461111111111116,0.4099947916666667,0.4413020833333333,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,t2,0.001,0.0012500000000000002,0.00125,0.00125,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,t3,0.001,0.0012500000000000002,0.00125,0.00125,30
+ag_business_scitech,AG News (Business vs Sci/Tech),6,pca_angle,pymfe,t4,1.0,1.0,1.0,1.0,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,gap_abs,-0.000500000000000056,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,gap_abs_fold_max,0.0016666666666667052,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,gap_abs_fold_min,-0.0050000000000000044,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,gap_fold_sd,0.0027386127875258263,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,lin_acc,0.8825,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,lin_acc_fold_max,0.8916666666666667,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,lin_acc_fold_min,0.8708333333333333,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,n_folds,5.0,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,nonlin_acc,0.8819999999999999,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,nonlin_acc_fold_max,0.8933333333333333,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,nonlin_acc_fold_min,0.87,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,gap,rel_err_reduction,-0.004255319148936645,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,c1,1.0,1.0,1.0,1.0,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,c2,0.0,0.0,0.0,0.0,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,cls_coef,0.4803644656103898,0.48130866635033576,0.4785442193072804,0.48370093863685837,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,density,0.871426182141468,0.8711861556805817,0.8691209171181496,0.8722795374036257,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f1.mean,0.9007940489979056,0.9008717799998998,0.9000953161077923,0.9019206224202396,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f1.sd,0.2084794424912183,0.20711056857084936,0.19636176838426075,0.21718292186952126,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f1v.mean,0.14534177578377977,0.1455978333877542,0.14320054968974325,0.14886296044501984,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f1v.sd,,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f2.mean,0.38986594238643624,0.38828147718182593,0.329622420078156,0.44694344862455604,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f2.sd,,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f3.mean,0.8926666666666667,0.8874305555555555,0.8609427083333333,0.9105729166666667,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f3.sd,,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f4.mean,0.8875,0.8794097222222224,0.8516666666666667,0.8955208333333333,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,f4.sd,,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,hubs.mean,0.782199895871048,0.7851870908589457,0.7800320668976409,0.7899907563238313,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,hubs.sd,0.23676780873525483,0.23378951055500474,0.22857145340596752,0.23905555432620512,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,l1.mean,0.08308729136419424,0.08324629819215654,0.08121201862636598,0.08558148791713656,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,l1.sd,,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,l2.mean,0.11733333333333329,0.11665972222222223,0.11384375000000004,0.11947916666666665,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,l2.sd,,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,l3.mean,0.07633333333333336,0.07827083333333335,0.07158333333333335,0.08445312499999996,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,l3.sd,,,,,0
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,lsc,0.9975727777777778,0.997159146412037,0.9968411360677084,0.9973363422309027,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,n1,0.264,0.2637013888888889,0.25418229166666667,0.2734947916666666,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,n2.mean,0.41389450755723267,0.4153559807460729,0.4121581470650922,0.4184765468192583,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,n2.sd,0.09286830232749783,0.09276346643825892,0.091768237758936,0.09491006036304271,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,n3.mean,0.17316666666666666,0.17631249999999998,0.16897395833333334,0.18771354166666665,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,n3.sd,0.37842283166956286,0.3810665317325334,0.3747669464305488,0.3905217370771058,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,n4.mean,0.12816666666666668,0.13265972222222222,0.12270312500000001,0.14492708333333335,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,n4.sd,0.3343031538219935,0.3391371671686007,0.3281265886475188,0.3520630894959229,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,t1,0.4815,0.49161111111111117,0.47465625,0.5071979166666667,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,t2,0.001,0.0012500000000000002,0.00125,0.00125,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,t3,0.001,0.0012500000000000002,0.00125,0.00125,30
+sst2,SST-2 (sentence sentiment),6,pca_angle,pymfe,t4,1.0,1.0,1.0,1.0,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,gap_abs,0.00849999999999973,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,gap_abs_fold_max,0.01333333333333342,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,gap_abs_fold_min,0.0033333333333332993,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,gap_fold_sd,0.003970376416523926,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,lin_acc,0.9468333333333334,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,lin_acc_fold_max,0.9541666666666667,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,lin_acc_fold_min,0.9383333333333334,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,n_folds,5.0,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,nonlin_acc,0.9553333333333331,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,nonlin_acc_fold_max,0.9625,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,nonlin_acc_fold_min,0.9416666666666667,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,gap,rel_err_reduction,0.1598746081504654,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,c1,1.0,1.0,1.0,1.0,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,c2,0.0,0.0,0.0,0.0,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,cls_coef,0.37600869283958205,0.38100858663574405,0.3670277491074297,0.3953770871914966,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,density,0.8492109796077124,0.8497460755712996,0.8482655414322429,0.8510946725012155,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f1.mean,0.8770454014029511,0.8781092116375611,0.8757414129540156,0.8822468321811255,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f1.sd,0.2188192040360581,0.21888776032888843,0.21555017613194657,0.22192252688057515,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f1v.mean,0.08164888959374393,0.08419434112380794,0.07864502303944046,0.09411522276201179,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f1v.sd,,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f2.mean,0.19497856544444872,0.19533217633964012,0.15331357573919796,0.25543186885188174,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f2.sd,,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f3.mean,0.8263333333333334,0.8166111111111111,0.7593229166666666,0.8318697916666666,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f3.sd,,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f4.mean,0.7105,0.7087222222222223,0.65034375,0.7407916666666667,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,f4.sd,,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,hubs.mean,0.7674131134111011,0.7645917544585366,0.7519966530370473,0.7730793045356914,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,hubs.sd,0.25500556777118216,0.2583422222919621,0.2506014136489225,0.2727202639844706,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,l1.mean,0.04285977710516509,0.04449033380711837,0.04144983154857296,0.04845546760647671,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,l1.sd,,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,l2.mean,0.05183333333333329,0.054013888888888896,0.04838541666666666,0.061406249999999954,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,l2.sd,,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,l3.mean,0.03716666666666668,0.03780555555555556,0.030963541666666653,0.04359895833333335,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,l3.sd,,,,,0
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,lsc,0.9811068611111111,0.9793414308449075,0.9748752213541667,0.9815998567708333,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,n1,0.091,0.09549305555555555,0.08729166666666667,0.10347395833333332,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,n2.mean,0.2949744075177475,0.298068646046734,0.29103250863413954,0.3030205109667304,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,n2.sd,0.12766104595354455,0.12766624356280576,0.12580500280953125,0.13052821698688327,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,n3.mean,0.058,0.061083333333333316,0.05571875,0.06678645833333333,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,n3.sd,0.2337629301619905,0.23940165515809178,0.2294013289039389,0.24966616929065796,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,n4.mean,0.036166666666666666,0.03931249999999999,0.029843750000000002,0.04608333333333333,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,n4.sd,0.18672024429743544,0.19401726745682116,0.17015152779092865,0.2096799790615085,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,t1,0.18516666666666667,0.19803472222222226,0.18482291666666667,0.21416145833333333,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,t2,0.001,0.0012500000000000002,0.00125,0.00125,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,t3,0.001,0.0012500000000000002,0.00125,0.00125,30
+enron_spam,Enron-Spam (Enron office email vs spam),6,pca_angle,pymfe,t4,1.0,1.0,1.0,1.0,30
+liar,LIAR (statement truthfulness),6,pca_angle,gap,gap_abs,0.011499999999999955,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,gap_abs_fold_max,0.018333333333333313,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,gap_abs_fold_min,0.005833333333333357,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,gap_fold_sd,0.004654746681256295,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,lin_acc,0.5881666666666666,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,lin_acc_fold_max,0.6,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,lin_acc_fold_min,0.5766666666666667,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,n_folds,5.0,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,nonlin_acc,0.5996666666666666,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,nonlin_acc_fold_max,0.6183333333333333,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,nonlin_acc_fold_min,0.5866666666666667,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,gap,rel_err_reduction,0.02792391744233093,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,c1,1.0,1.0,1.0,1.0,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,c2,0.0,0.0,0.0,0.0,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,cls_coef,0.5356150465069996,0.5361516427510215,0.5339658181908746,0.5377858832004562,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,density,0.90191531921987,0.9018918958810864,0.9015249813329166,0.9022377296485379,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f1.mean,0.9927503700956626,0.9927644330366706,0.9918089760417806,0.9934320827688052,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f1.sd,0.008682339697739353,0.008699496602811937,0.007121135807233338,0.010758273783664852,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f1v.mean,0.8461361365352076,0.8464708613485564,0.828747836379158,0.859087933131753,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f1v.sd,,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f2.mean,0.7198081594795982,0.7075967884285875,0.6338983449788069,0.7852980693376919,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f2.sd,,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f3.mean,0.9991666666666666,0.9986736111111114,0.9980677083333334,0.9991666666666666,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f3.sd,,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f4.mean,0.9966666666666667,0.995201388888889,0.9934270833333333,0.996515625,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,f4.sd,,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,hubs.mean,0.7995411951939025,0.8036114729399514,0.7943028482944422,0.8112125821360171,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,hubs.sd,0.22637202383715163,0.22169181021888537,0.2127745433120015,0.2321731392507851,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,l1.mean,0.186449267400153,0.1868234515866677,0.1849104865697887,0.18873006751465723,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,l1.sd,,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,l2.mean,0.4111666666666667,0.41256944444444443,0.4067135416666667,0.4188333333333334,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,l2.sd,,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,l3.mean,0.395,0.3935555555555555,0.38211458333333337,0.4076197916666666,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,l3.sd,,,,,0
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,lsc,0.99961925,0.9995244039351852,0.9995162901475695,0.9995355023871528,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,n1,0.6526666666666666,0.6522222222222224,0.6412291666666666,0.6655833333333333,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,n2.mean,0.4934200408249265,0.4933700818247026,0.49173230792860273,0.4960300587104717,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,n2.sd,0.0789463202554458,0.07914149200265339,0.07740098176533114,0.08108343817656295,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,n3.mean,0.4575,0.46098611111111115,0.450984375,0.47599479166666664,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,n3.sd,0.4982319966846972,0.4984785798446381,0.4976435002299096,0.49947161983048016,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,n4.mean,0.417,0.4217777777777778,0.4059114583333333,0.4366145833333333,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,n4.sd,0.49310397002479,0.4938065108448272,0.4911075133827176,0.4960168006169336,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,t1,0.9181666666666667,0.9149583333333332,0.9096197916666666,0.9217239583333333,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,t2,0.001,0.0012500000000000002,0.00125,0.00125,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,t3,0.001,0.0012500000000000002,0.00125,0.00125,30
+liar,LIAR (statement truthfulness),6,pca_angle,pymfe,t4,1.0,1.0,1.0,1.0,30
